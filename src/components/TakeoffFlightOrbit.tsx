@@ -4,23 +4,62 @@ import { useEffect, useRef, useState } from "react";
 import { Plane } from "lucide-react";
 
 /**
- * Rectangular flight frame with a light zigzag on each edge (viewBox 0–100).
- * Content stays inside — amplitude stays small near the border.
+ * Soft V-serrated rectangle (viewBox 0–100).
+ * Small chevrons along each edge — still reads as a rectangle.
  */
-const ZIG_RECT_PATH = [
-  // Top edge (left → right), slight zig
-  "M 3 5",
-  "L 11 3 L 19 5 L 27 3 L 35 5 L 43 3 L 51 5 L 59 3 L 67 5 L 75 3 L 83 5 L 91 3 L 97 5",
-  // Right edge (top → bottom)
-  "L 97 13 L 95 21 L 97 29 L 95 37 L 97 45 L 95 53 L 97 61 L 95 69 L 97 77 L 95 85 L 97 95",
-  // Bottom edge (right → left)
-  "L 89 97 L 81 95 L 73 97 L 65 95 L 57 97 L 49 95 L 41 97 L 33 95 L 25 97 L 17 95 L 9 97 L 3 95",
-  // Left edge (bottom → top)
-  "L 3 87 L 5 79 L 3 71 L 5 63 L 3 55 L 5 47 L 3 39 L 5 31 L 3 23 L 5 15 L 3 5 Z",
-].join(" ");
+const V_RECT_PATH = (() => {
+  const inset = 3.2;
+  const amp = 0.95;
+  const L = inset;
+  const R = 100 - inset;
+  const T = inset;
+  const B = 100 - inset;
+
+  // Helper: row of Vs along an axis
+  const topVs = () => {
+    const pts: string[] = [];
+    for (let x = L + 4; x <= R - 4; x += 5.5) {
+      pts.push(`L ${x} ${T} L ${Math.min(x + 2.75, R)} ${T + amp}`);
+    }
+    return pts.join(" ");
+  };
+  const rightVs = () => {
+    const pts: string[] = [];
+    for (let y = T + 4; y <= B - 4; y += 5.5) {
+      pts.push(`L ${R + amp} ${y} L ${R} ${Math.min(y + 2.75, B)}`);
+    }
+    return pts.join(" ");
+  };
+  const bottomVs = () => {
+    const pts: string[] = [];
+    for (let x = R - 4; x >= L + 4; x -= 5.5) {
+      pts.push(`L ${x} ${B} L ${Math.max(x - 2.75, L)} ${B - amp}`);
+    }
+    return pts.join(" ");
+  };
+  const leftVs = () => {
+    const pts: string[] = [];
+    for (let y = B - 4; y >= T + 4; y -= 5.5) {
+      pts.push(`L ${L - amp} ${y} L ${L} ${Math.max(y - 2.75, T)}`);
+    }
+    return pts.join(" ");
+  };
+
+  return [
+    `M ${L} ${T + amp}`,
+    topVs(),
+    `L ${R} ${T + amp}`,
+    rightVs(),
+    `L ${R} ${B - amp}`,
+    bottomVs(),
+    `L ${L} ${B - amp}`,
+    leftVs(),
+    `L ${L} ${T + amp} Z`,
+  ].join(" ");
+})();
 
 /**
- * Soft zigzag rectangle around takeoff.
+ * Soft V-edge rectangle around takeoff.
  * Living frame: dash stroke pulses red → green while the plane orbits.
  */
 export function TakeoffFlightOrbit() {
@@ -84,24 +123,26 @@ export function TakeoffFlightOrbit() {
         preserveAspectRatio="none"
       >
         <path
-          d={ZIG_RECT_PATH}
+          d={V_RECT_PATH}
           stroke={stroke}
-          strokeOpacity="0.22"
-          strokeWidth="4"
-          strokeLinejoin="round"
+          strokeOpacity="0.2"
+          strokeWidth="3.25"
+          strokeLinejoin="miter"
+          strokeMiterlimit={3}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
           className="takeoff-orbit__glow"
         />
         <path
           ref={pathRef}
-          d={ZIG_RECT_PATH}
+          d={V_RECT_PATH}
           stroke={stroke}
           strokeOpacity="1"
-          strokeWidth="1.75"
-          strokeLinejoin="round"
+          strokeWidth="1.55"
+          strokeLinejoin="miter"
+          strokeMiterlimit={3}
           strokeLinecap="round"
-          strokeDasharray="7 5"
+          strokeDasharray="5 4"
           vectorEffect="non-scaling-stroke"
           className="takeoff-orbit__dash"
         />
