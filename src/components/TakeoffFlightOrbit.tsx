@@ -4,23 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { Plane } from "lucide-react";
 
 /**
- * Closed zigzag flight frame (viewBox 0–100).
- * Stays near the edges so takeoff content remains inside.
+ * Rectangular flight frame with a light zigzag on each edge (viewBox 0–100).
+ * Content stays inside — amplitude stays small near the border.
  */
-const ZIGZAG_PATH = [
-  // Top: left → right
-  "M 4 9",
-  "L 12 3.5 L 20 9 L 28 3.5 L 36 9 L 44 3.5 L 52 9 L 60 3.5 L 68 9 L 76 3.5 L 84 9 L 92 3.5 L 96 9",
-  // Right: top → bottom
-  "L 96.5 18 L 91 26 L 96.5 34 L 91 42 L 96.5 50 L 91 58 L 96.5 66 L 91 74 L 96.5 82 L 91 90 L 96 96",
-  // Bottom: right → left
-  "L 88 96.5 L 80 91 L 72 96.5 L 64 91 L 56 96.5 L 48 91 L 40 96.5 L 32 91 L 24 96.5 L 16 91 L 8 96.5 L 4 91",
-  // Left: bottom → top
-  "L 3.5 82 L 9 74 L 3.5 66 L 9 58 L 3.5 50 L 9 42 L 3.5 34 L 9 26 L 3.5 18 L 9 10 Z",
+const ZIG_RECT_PATH = [
+  // Top edge (left → right), slight zig
+  "M 3 5",
+  "L 11 3 L 19 5 L 27 3 L 35 5 L 43 3 L 51 5 L 59 3 L 67 5 L 75 3 L 83 5 L 91 3 L 97 5",
+  // Right edge (top → bottom)
+  "L 97 13 L 95 21 L 97 29 L 95 37 L 97 45 L 95 53 L 97 61 L 95 69 L 97 77 L 95 85 L 97 95",
+  // Bottom edge (right → left)
+  "L 89 97 L 81 95 L 73 97 L 65 95 L 57 97 L 49 95 L 41 97 L 33 95 L 25 97 L 17 95 L 9 97 L 3 95",
+  // Left edge (bottom → top)
+  "L 3 87 L 5 79 L 3 71 L 5 63 L 3 55 L 5 47 L 3 39 L 5 31 L 3 23 L 5 15 L 3 5 Z",
 ].join(" ");
 
 /**
- * Zigzag flight contour around takeoff.
+ * Soft zigzag rectangle around takeoff.
  * Living frame: dash stroke pulses red → green while the plane orbits.
  */
 export function TakeoffFlightOrbit() {
@@ -36,7 +36,7 @@ export function TakeoffFlightOrbit() {
 
     let raf = 0;
     const start = performance.now();
-    const duration = 62000;
+    const duration = 42000;
 
     const tick = (now: number) => {
       const len = path.getTotalLength();
@@ -84,9 +84,9 @@ export function TakeoffFlightOrbit() {
         preserveAspectRatio="none"
       >
         <path
-          d={ZIGZAG_PATH}
+          d={ZIG_RECT_PATH}
           stroke={stroke}
-          strokeOpacity="0.2"
+          strokeOpacity="0.22"
           strokeWidth="4"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -95,13 +95,13 @@ export function TakeoffFlightOrbit() {
         />
         <path
           ref={pathRef}
-          d={ZIGZAG_PATH}
+          d={ZIG_RECT_PATH}
           stroke={stroke}
           strokeOpacity="1"
           strokeWidth="1.75"
           strokeLinejoin="round"
           strokeLinecap="round"
-          strokeDasharray="6 5"
+          strokeDasharray="7 5"
           vectorEffect="non-scaling-stroke"
           className="takeoff-orbit__dash"
         />
