@@ -1174,7 +1174,7 @@ html.dark .africa-watermark {
 }
 
 .doc-preview__stage {
-  min-height: 280px;
+  min-height: 180px;
 }
 
 .doc-preview__frame {
@@ -1219,6 +1219,6 @@ html.dark .africa-watermark {
 
 @media (max-width: 640px) {
   .doc-preview__frame {
-    min-height: 420px;
+    min-height: 240px;
   }
 }

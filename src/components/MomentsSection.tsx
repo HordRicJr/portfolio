@@ -71,7 +71,7 @@ export function MomentsSection({ dict, locale, moments, embedded }: Props) {
                   key={active.id}
                   src={active.imageUrl}
                   alt={title}
-                  className="moment-stage__img h-[min(62vh,520px)] w-full object-cover lg:h-[min(68vh,600px)]"
+                  className="moment-stage__img h-[min(38vh,300px)] w-full object-cover lg:h-[min(42vh,340px)]"
                 />
                 <div className="moment-stage__copy absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--ink)]/85 via-[var(--ink)]/45 to-transparent px-5 pb-5 pt-16 text-left sm:px-7 sm:pb-7">
                   <h3 className="font-display text-2xl font-semibold text-[#fffaf3] sm:text-3xl">

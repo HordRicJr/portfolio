@@ -64,7 +64,7 @@ function CvPreview({
         <iframe
           title={label}
           src={`${href}#toolbar=0&navpanes=0&view=FitH`}
-          className="doc-preview__frame h-[min(68vh,520px)] w-full border-0 bg-white sm:h-[min(72vh,640px)]"
+          className="doc-preview__frame h-[min(42vh,320px)] w-full border-0 bg-white sm:h-[min(48vh,380px)]"
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-[var(--bg-soft)] to-transparent pb-3 pt-10 sm:hidden">
           <span className="rounded-full border border-[var(--card-border)] bg-[var(--card)] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">

@@ -144,13 +144,13 @@ export function CertificationsSection({
 
               <div className="doc-preview__stage relative bg-[var(--bg-soft)]">
                 {activeIsImage ? (
-                  <div className="flex max-h-[min(75vh,720px)] min-h-[280px] items-center justify-center overflow-auto p-4 sm:p-6">
+                  <div className="flex max-h-[min(48vh,400px)] min-h-[180px] items-center justify-center overflow-auto p-3 sm:p-4">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       key={active.id}
                       src={active.fileUrl}
                       alt={activeTitle}
-                      className="doc-preview__image max-h-[min(70vh,680px)] w-auto max-w-full object-contain shadow-sm"
+                      className="doc-preview__image max-h-[min(44vh,360px)] w-auto max-w-full object-contain shadow-sm"
                     />
                   </div>
                 ) : (
@@ -158,7 +158,7 @@ export function CertificationsSection({
                     key={active.id}
                     title={activeTitle}
                     src={`${active.fileUrl}#toolbar=0&navpanes=0&view=FitH`}
-                    className="doc-preview__frame h-[min(70vh,560px)] w-full border-0 bg-white lg:h-[min(75vh,680px)]"
+                    className="doc-preview__frame h-[min(44vh,340px)] w-full border-0 bg-white lg:h-[min(48vh,400px)]"
                   />
                 )}
               </div>
