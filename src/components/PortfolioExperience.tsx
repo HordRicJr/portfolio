@@ -76,7 +76,7 @@ export function PortfolioExperience({
       <InvertedLenisProvider>
         <AmbitionPillarProvider>
           <div className="relative min-h-screen text-[var(--ink)]">
-            <FlightChrome dict={dict} sectionCount={12} />
+            <FlightChrome dict={dict} sectionCount={13} />
             <AfricaWatermarks />
             <AmbitionFlightPlan dict={dict} />
             <SiteHeader
@@ -183,25 +183,26 @@ export function PortfolioExperience({
                 />
               </StairSection>
 
-              <StairSection id="booking" stepIndex={10} wide>
-                <div className="space-y-10">
-                  <CvSection
-                    dict={dict}
-                    cvPdfUrl={profile.cvPdfUrl}
-                    cvPdfUrlFr={profile.cvPdfUrlFr}
-                    cvPdfUrlEn={profile.cvPdfUrlEn}
-                    embedded
-                  />
-                  <BookingSection
-                    dict={dict}
-                    locale={locale}
-                    contactEmail={profile.email}
-                    embedded
-                  />
-                </div>
+              <StairSection id="cv" stepIndex={10} wide>
+                <CvSection
+                  dict={dict}
+                  cvPdfUrl={profile.cvPdfUrl}
+                  cvPdfUrlFr={profile.cvPdfUrlFr}
+                  cvPdfUrlEn={profile.cvPdfUrlEn}
+                  embedded
+                />
               </StairSection>
 
-              <StairSection id="contact" stepIndex={11}>
+              <StairSection id="booking" stepIndex={11} wide>
+                <BookingSection
+                  dict={dict}
+                  locale={locale}
+                  contactEmail={profile.email}
+                  embedded
+                />
+              </StairSection>
+
+              <StairSection id="contact" stepIndex={12}>
                 <ContactSection
                   dict={dict}
                   locale={locale}

@@ -55,6 +55,7 @@ const SECTION_IDS = [
   "events",
   "moments",
   "certifications",
+  "cv",
   "booking",
   "contact",
 ] as const;

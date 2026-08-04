@@ -24,6 +24,7 @@ const SECTION_IDS = [
   "events",
   "moments",
   "certifications",
+  "cv",
   "booking",
   "contact",
 ] as const;
@@ -50,6 +51,7 @@ export function SiteHeader({ locale, dict, onToggleLocale }: Props) {
       label: dict.nav.certifications,
     },
     { href: "#events", id: "events", label: dict.nav.events },
+    { href: "#cv", id: "cv", label: dict.nav.cv },
     { href: "#booking", id: "booking", label: dict.nav.book },
     { href: "#contact", id: "contact", label: dict.nav.contact },
   ];
