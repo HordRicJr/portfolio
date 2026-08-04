@@ -162,7 +162,15 @@ export function AdminDashboard({
     body.append("lang", lang);
     const res = await fetch("/api/cv/upload", { method: "POST", body });
     if (!res.ok) {
-      setMessage("Erreur upload CV");
+      const err = (await res.json().catch(() => null)) as {
+        detail?: string;
+        error?: string;
+      } | null;
+      setMessage(
+        err?.detail
+          ? `Erreur upload CV: ${err.detail}`
+          : "Erreur upload CV (sur Vercel, active Blob Store)"
+      );
       return;
     }
     const data = (await res.json()) as { url?: string };

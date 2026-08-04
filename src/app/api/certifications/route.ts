@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
-import { writeFile, mkdir, unlink } from "fs/promises";
-import path from "path";
 import { asc, eq } from "drizzle-orm";
-import { getDb } from "@/lib/db";
+import { readyDb } from "@/lib/db";
 import { certifications } from "@/lib/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { removeStoredFile, storePublicFile } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
 export async function GET() {
-  const db = getDb();
+  const db = await readyDb();
   const rows = await db
     .select()
     .from(certifications)
@@ -47,14 +46,15 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const dir = path.join(process.cwd(), "public", "uploads", "certs");
-    await mkdir(dir, { recursive: true });
     const safe = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
     const filename = safe.toLowerCase().endsWith(".pdf") ? safe : `${safe}.pdf`;
-    await writeFile(path.join(dir, filename), buffer);
+    const fileUrl = await storePublicFile(
+      `certs/${filename}`,
+      buffer,
+      "application/pdf"
+    );
 
-    const fileUrl = `/uploads/certs/${filename}`;
-    const db = getDb();
+    const db = await readyDb();
     await db.insert(certifications).values({
       titleFr,
       titleEn,
@@ -67,8 +67,14 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, url: fileUrl }, { status: 201 });
   } catch (err) {
-    console.error(err);
-    return NextResponse.json({ error: "Upload failed" }, { status: 500 });
+    console.error("Cert upload failed:", err);
+    return NextResponse.json(
+      {
+        error: "Upload failed",
+        detail: err instanceof Error ? err.message : "unknown",
+      },
+      { status: 500 }
+    );
   }
 }
 
@@ -81,7 +87,7 @@ export async function DELETE(request: Request) {
   const id = Number(searchParams.get("id"));
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
 
-  const db = getDb();
+  const db = await readyDb();
   const [row] = await db
     .select()
     .from(certifications)
@@ -93,14 +99,7 @@ export async function DELETE(request: Request) {
   }
 
   await db.delete(certifications).where(eq(certifications.id, id));
-
-  if (row.fileUrl.startsWith("/uploads/certs/")) {
-    try {
-      await unlink(path.join(process.cwd(), "public", row.fileUrl));
-    } catch {
-      /* file may already be gone */
-    }
-  }
+  await removeStoredFile(row.fileUrl);
 
   return NextResponse.json({ ok: true });
 }

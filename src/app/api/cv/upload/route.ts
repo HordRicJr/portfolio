@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
 import { eq } from "drizzle-orm";
-import { getDb } from "@/lib/db";
+import { readyDb } from "@/lib/db";
 import { profile } from "@/lib/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { storePublicFile } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -30,13 +29,14 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const dir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(dir, { recursive: true });
     const filename = lang === "en" ? "cv-assoun-en.pdf" : "cv-assoun-fr.pdf";
-    await writeFile(path.join(dir, filename), buffer);
+    const publicUrl = await storePublicFile(
+      filename,
+      buffer,
+      "application/pdf"
+    );
 
-    const publicUrl = `/uploads/${filename}?v=${Date.now()}`;
-    const db = getDb();
+    const db = await readyDb();
     const [existing] = await db.select().from(profile).limit(1);
     if (!existing) {
       return NextResponse.json({ error: "Profile missing" }, { status: 404 });
@@ -55,7 +55,13 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, url: publicUrl, lang });
   } catch (err) {
-    console.error(err);
-    return NextResponse.json({ error: "Upload failed" }, { status: 500 });
+    console.error("CV upload failed:", err);
+    return NextResponse.json(
+      {
+        error: "Upload failed",
+        detail: err instanceof Error ? err.message : "unknown",
+      },
+      { status: 500 }
+    );
   }
 }
