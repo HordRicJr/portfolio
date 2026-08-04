@@ -240,7 +240,7 @@ export function AdminDashboard({
   async function addCertification(e: React.FormEvent) {
     e.preventDefault();
     if (!certFile) {
-      setMessage("Choisis un PDF de certification");
+      setMessage("Choisis un PDF ou une image (JPG, PNG, WEBP)");
       return;
     }
     const body = new FormData();
@@ -418,7 +418,8 @@ export function AdminDashboard({
             <div className="space-y-8">
               <form onSubmit={addCertification} className="space-y-3">
                 <p className="text-sm text-indigo-yoruba-200">
-                  Ajoute une certification (PDF) visible sur le portfolio.
+                  Ajoute une certification (PDF ou image JPG/PNG/WEBP) visible sur
+                  le portfolio.
                 </p>
                 <div className="grid gap-3 md:grid-cols-2">
                   <label className="block text-sm">
@@ -465,10 +466,10 @@ export function AdminDashboard({
                   </label>
                 </div>
                 <label className="block text-sm">
-                  Fichier PDF
+                  Fichier (PDF ou image)
                   <input
                     type="file"
-                    accept="application/pdf"
+                    accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif"
                     required
                     onChange={(e) => setCertFile(e.target.files?.[0] ?? null)}
                     className="mt-1 block w-full text-sm text-indigo-yoruba-200 file:mr-3 file:rounded-full file:border-0 file:bg-gold-soft file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-yoruba-950"
@@ -492,7 +493,8 @@ export function AdminDashboard({
                     <div className="min-w-0">
                       <p className="truncate font-medium text-white">{c.titleFr}</p>
                       <p className="truncate text-xs text-indigo-yoruba-300">
-                        {[c.issuer, c.year].filter(Boolean).join(" · ") || "PDF"}
+                        {[c.issuer, c.year].filter(Boolean).join(" · ") ||
+                          "PDF / image"}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">

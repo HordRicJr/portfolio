@@ -261,7 +261,7 @@
   "certifications": {
     "label": "Preuves",
     "title": "Certifications",
-    "subtitle": "Choisissez un certificat pour en voir l’aperçu.",
+    "subtitle": "Choisissez un certificat pour en voir l’aperçu (PDF ou image).",
     "empty": "Aucune certification publiée pour le moment.",
     "download": "Télécharger",
     "open": "Ouvrir",

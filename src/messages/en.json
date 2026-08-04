@@ -261,7 +261,7 @@
   "certifications": {
     "label": "Credentials",
     "title": "Certifications",
-    "subtitle": "Pick a certificate to preview it.",
+    "subtitle": "Pick a certificate to preview it (PDF or image).",
     "empty": "No certifications published yet.",
     "download": "Download",
     "open": "Open",

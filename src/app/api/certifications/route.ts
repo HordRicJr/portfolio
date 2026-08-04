@@ -4,6 +4,11 @@ import { readyDb } from "@/lib/db";
 import { certifications } from "@/lib/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { removeStoredFile, storePublicFile } from "@/lib/storage";
+import {
+  certContentType,
+  certFilename,
+  isAllowedCertFile,
+} from "@/lib/certMedia";
 
 export const runtime = "nodejs";
 
@@ -36,22 +41,28 @@ export async function POST(request: Request) {
       );
     }
     if (!(file instanceof File)) {
-      return NextResponse.json({ error: "PDF file required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "PDF or image file required" },
+        { status: 400 }
+      );
     }
-    if (file.type !== "application/pdf") {
-      return NextResponse.json({ error: "Only PDF allowed" }, { status: 400 });
+    if (!isAllowedCertFile(file)) {
+      return NextResponse.json(
+        { error: "Only PDF, JPG, PNG, WEBP or GIF allowed" },
+        { status: 400 }
+      );
     }
     if (file.size > 12 * 1024 * 1024) {
       return NextResponse.json({ error: "Max 12MB" }, { status: 400 });
     }
 
+    const contentType = certContentType(file);
     const buffer = Buffer.from(await file.arrayBuffer());
-    const safe = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-    const filename = safe.toLowerCase().endsWith(".pdf") ? safe : `${safe}.pdf`;
+    const filename = certFilename(file.name, contentType);
     const fileUrl = await storePublicFile(
       `certs/${filename}`,
       buffer,
-      "application/pdf"
+      contentType
     );
 
     const db = await readyDb();

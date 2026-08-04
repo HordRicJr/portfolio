@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Award, Download, ExternalLink, FileText } from "lucide-react";
+import { Award, Download, ExternalLink, FileText, ImageIcon } from "lucide-react";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { certKindLabel, isImageFile } from "@/lib/certMedia";
 
 export type CertificationItem = {
   id: number;
@@ -38,6 +39,8 @@ export function CertificationsSection({
   const activeMeta = active
     ? [active.issuer, active.year].filter(Boolean).join(" · ")
     : "";
+  const activeIsImage = active ? isImageFile({ url: active.fileUrl }) : false;
+  const KindIcon = activeIsImage ? ImageIcon : FileText;
 
   return (
     <Wrapper
@@ -88,7 +91,11 @@ export function CertificationsSection({
                       <span className="mt-1 block text-[11px] text-[var(--muted)]">
                         {meta}
                       </span>
-                    ) : null}
+                    ) : (
+                      <span className="mt-1 block text-[11px] uppercase tracking-wider text-[var(--gold)]">
+                        {certKindLabel(cert.fileUrl)}
+                      </span>
+                    )}
                   </button>
                 </li>
               );
@@ -108,8 +115,8 @@ export function CertificationsSection({
                     </p>
                   ) : null}
                   <p className="mt-1 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">
-                    <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    PDF · {dict.certifications.preview}
+                    <KindIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    {certKindLabel(active.fileUrl)} · {dict.certifications.preview}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
@@ -136,12 +143,24 @@ export function CertificationsSection({
               </header>
 
               <div className="doc-preview__stage relative bg-[var(--bg-soft)]">
-                <iframe
-                  key={active.id}
-                  title={activeTitle}
-                  src={`${active.fileUrl}#toolbar=0&navpanes=0&view=FitH`}
-                  className="doc-preview__frame h-[min(70vh,560px)] w-full border-0 bg-white lg:h-[min(75vh,680px)]"
-                />
+                {activeIsImage ? (
+                  <div className="flex max-h-[min(75vh,720px)] min-h-[280px] items-center justify-center overflow-auto p-4 sm:p-6">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      key={active.id}
+                      src={active.fileUrl}
+                      alt={activeTitle}
+                      className="doc-preview__image max-h-[min(70vh,680px)] w-auto max-w-full object-contain shadow-sm"
+                    />
+                  </div>
+                ) : (
+                  <iframe
+                    key={active.id}
+                    title={activeTitle}
+                    src={`${active.fileUrl}#toolbar=0&navpanes=0&view=FitH`}
+                    className="doc-preview__frame h-[min(70vh,560px)] w-full border-0 bg-white lg:h-[min(75vh,680px)]"
+                  />
+                )}
               </div>
             </article>
           ) : null}
