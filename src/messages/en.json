@@ -251,8 +251,9 @@
   },
   "cv": {
     "title": "Curriculum vitae",
-    "subtitle": "Download the French or English version.",
-    "download": "Download my resume",
+    "subtitle": "Readable preview of the resume, then download FR or EN.",
+    "download": "Download",
+    "open": "Open",
     "downloadFr": "French CV",
     "downloadEn": "English CV",
     "empty": "Resume coming soon."
@@ -260,8 +261,10 @@
   "certifications": {
     "label": "Credentials",
     "title": "Certifications",
-    "subtitle": "Certificate and diploma",
+    "subtitle": "Pick a certificate to preview it.",
     "empty": "No certifications published yet.",
-    "download": "Download"
+    "download": "Download",
+    "open": "Open",
+    "preview": "Preview"
   }
 }

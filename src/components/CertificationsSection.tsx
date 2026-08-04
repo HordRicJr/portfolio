@@ -1,6 +1,7 @@
 "use client";
 
-import { Award, Download, FileText } from "lucide-react";
+import { useState } from "react";
+import { Award, Download, ExternalLink, FileText } from "lucide-react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 export type CertificationItem = {
@@ -26,6 +27,17 @@ export function CertificationsSection({
   embedded,
 }: Props) {
   const Wrapper = embedded ? "div" : "section";
+  const [activeId, setActiveId] = useState(certifications[0]?.id ?? null);
+  const active =
+    certifications.find((c) => c.id === activeId) ?? certifications[0] ?? null;
+  const activeTitle = active
+    ? locale === "fr"
+      ? active.titleFr
+      : active.titleEn
+    : "";
+  const activeMeta = active
+    ? [active.issuer, active.year].filter(Boolean).join(" · ")
+    : "";
 
   return (
     <Wrapper
@@ -43,47 +55,97 @@ export function CertificationsSection({
       </p>
 
       {certifications.length === 0 ? (
-        <p className="mt-10 text-sm text-[var(--muted)]">
-          {dict.certifications.empty}
-        </p>
+        <div className="mt-10 flex max-w-md flex-col items-start gap-3 border border-dashed border-[var(--line)] px-6 py-10 text-[var(--muted)]">
+          <Award className="h-8 w-8 text-[var(--gold)]" strokeWidth={1.5} />
+          <p className="text-sm">{dict.certifications.empty}</p>
+        </div>
       ) : (
-        <ul className="mt-8 grid gap-3">
-          {certifications.map((cert) => {
-            const title = locale === "fr" ? cert.titleFr : cert.titleEn;
-            const meta = [cert.issuer, cert.year].filter(Boolean).join(" · ");
-            return (
-              <li key={cert.id}>
-                <a
-                  href={cert.fileUrl}
-                  download
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mask-frame flex items-center gap-4 rounded-2xl p-5 transition hover:border-[var(--gold)]/50"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--card-border)] text-[var(--gold)]">
-                    <Award className="h-5 w-5" strokeWidth={1.5} />
-                  </div>
-                  <div className="min-w-0 flex-1 text-left">
-                    <p className="font-display text-lg font-semibold text-[var(--ink)]">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-8">
+          <ul
+            className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
+            role="listbox"
+            aria-label={dict.certifications.title}
+          >
+            {certifications.map((cert) => {
+              const title = locale === "fr" ? cert.titleFr : cert.titleEn;
+              const meta = [cert.issuer, cert.year].filter(Boolean).join(" · ");
+              const selected = active?.id === cert.id;
+              return (
+                <li key={cert.id} className="shrink-0 lg:shrink">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    onClick={() => setActiveId(cert.id)}
+                    className={`doc-preview__pick w-full min-w-[12rem] border px-3.5 py-3 text-left transition lg:min-w-0 ${
+                      selected ? "is-active" : ""
+                    }`}
+                  >
+                    <span className="block font-display text-sm font-semibold leading-snug text-[var(--ink)]">
                       {title}
-                    </p>
+                    </span>
                     {meta ? (
-                      <p className="mt-0.5 text-sm text-[var(--muted)]">{meta}</p>
+                      <span className="mt-1 block text-[11px] text-[var(--muted)]">
+                        {meta}
+                      </span>
                     ) : null}
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[var(--gold)]">
-                      <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      PDF
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          {active ? (
+            <article className="doc-preview flex min-w-0 flex-col overflow-hidden">
+              <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] px-4 py-3 sm:px-5">
+                <div className="min-w-0 text-left">
+                  <p className="font-display text-lg font-semibold text-[var(--ink)] sm:text-xl">
+                    {activeTitle}
+                  </p>
+                  {activeMeta ? (
+                    <p className="mt-0.5 text-sm text-[var(--muted)]">
+                      {activeMeta}
                     </p>
-                  </div>
-                  <Download
-                    className="h-5 w-5 shrink-0 text-[var(--gold)]"
-                    strokeWidth={1.75}
-                  />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+                  ) : null}
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">
+                    <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    PDF · {dict.certifications.preview}
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={active.fileUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--card-border)] bg-[var(--card)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:border-[var(--gold)] hover:text-[var(--gold)]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    {dict.certifications.open}
+                  </a>
+                  <a
+                    href={active.fileUrl}
+                    download
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--gold)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] transition hover:bg-[var(--gold-bright)]"
+                  >
+                    <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    {dict.certifications.download}
+                  </a>
+                </div>
+              </header>
+
+              <div className="doc-preview__stage relative bg-[var(--bg-soft)]">
+                <iframe
+                  key={active.id}
+                  title={activeTitle}
+                  src={`${active.fileUrl}#toolbar=0&navpanes=0&view=FitH`}
+                  className="doc-preview__frame h-[min(70vh,560px)] w-full border-0 bg-white lg:h-[min(75vh,680px)]"
+                />
+              </div>
+            </article>
+          ) : null}
+        </div>
       )}
     </Wrapper>
   );

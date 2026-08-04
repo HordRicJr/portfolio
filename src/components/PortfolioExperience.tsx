@@ -159,7 +159,7 @@ export function PortfolioExperience({
                 />
               </StairSection>
 
-              <StairSection id="certifications" stepIndex={8}>
+              <StairSection id="certifications" stepIndex={8} wide>
                 <CertificationsSection
                   dict={dict}
                   locale={locale}
@@ -168,7 +168,7 @@ export function PortfolioExperience({
                 />
               </StairSection>
 
-              <StairSection id="booking" stepIndex={9}>
+              <StairSection id="booking" stepIndex={9} wide>
                 <div className="space-y-10">
                   <CvSection
                     dict={dict}

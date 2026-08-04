@@ -251,8 +251,9 @@
   },
   "cv": {
     "title": "Curriculum vitae",
-    "subtitle": "Téléchargez la version française ou anglaise.",
-    "download": "Télécharger mon CV",
+    "subtitle": "Aperçu lisible du CV, puis téléchargement FR ou EN.",
+    "download": "Télécharger",
+    "open": "Ouvrir",
     "downloadFr": "CV français",
     "downloadEn": "CV anglais",
     "empty": "CV bientôt disponible."
@@ -260,8 +261,10 @@
   "certifications": {
     "label": "Preuves",
     "title": "Certifications",
-    "subtitle": "Certificat et diplôme",
+    "subtitle": "Choisissez un certificat pour en voir l’aperçu.",
     "empty": "Aucune certification publiée pour le moment.",
-    "download": "Télécharger"
+    "download": "Télécharger",
+    "open": "Ouvrir",
+    "preview": "Aperçu"
   }
 }

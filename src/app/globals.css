@@ -1165,3 +1165,39 @@ html.dark .africa-watermark {
 [class*="text-indigo-yoruba-950"] {
   color: var(--on-accent) !important;
 }
+
+/* Readable PDF preview frames (CV + certifications) */
+.doc-preview {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.doc-preview__stage {
+  min-height: 280px;
+}
+
+.doc-preview__frame {
+  display: block;
+  background: #fff;
+}
+
+.doc-preview__pick {
+  border-color: var(--line);
+  background: transparent;
+}
+
+.doc-preview__pick:hover {
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+}
+
+.doc-preview__pick.is-active {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+}
+
+@media (max-width: 640px) {
+  .doc-preview__frame {
+    min-height: 420px;
+  }
+}
