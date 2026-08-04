@@ -1,6 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 import { PortfolioExperience } from "@/components/PortfolioExperience";
-import { getDb } from "@/lib/db";
+import { readyDb } from "@/lib/db";
 import {
   profile,
   projects,
@@ -60,7 +60,7 @@ function mapEvent(row: typeof events.$inferSelect) {
 
 async function loadData() {
   try {
-    const db = getDb();
+    const db = await readyDb();
     const [profileRow] = await db.select().from(profile).limit(1);
     const projectRows = await db
       .select()
