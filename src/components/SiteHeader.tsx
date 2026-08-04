@@ -83,24 +83,24 @@ export function SiteHeader({ locale, dict, onToggleLocale }: Props) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[var(--header-bg)] backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 md:px-6 md:py-3">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 py-2.5 sm:gap-4 sm:px-5 md:px-6 md:py-3 xl:px-8">
         <button
           type="button"
           onClick={() => go("#takeoff")}
-          className="inline-flex min-w-0 shrink items-center gap-1.5 font-display text-base font-semibold tracking-wide text-[var(--accent)] sm:gap-2 sm:text-lg"
+          className="inline-flex shrink-0 items-center gap-1.5 font-display text-base font-semibold tracking-wide text-[var(--accent)] sm:gap-2 sm:text-lg lg:text-xl"
         >
-          <Plane className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-          <span className="truncate">ASSOUN</span>
+          <Plane className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" strokeWidth={1.75} />
+          <span className="whitespace-nowrap">ASSOUN</span>
         </button>
 
-        <nav className="hidden items-center gap-1 lg:flex xl:gap-2">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-1.5">
           {links.map((link) => (
             <button
               key={link.id}
               type="button"
               onClick={() => go(link.href)}
               className={cn(
-                "rounded-full px-2.5 py-1.5 text-xs transition xl:px-3 xl:text-sm",
+                "rounded-full px-2 py-1.5 text-[11px] whitespace-nowrap transition xl:px-2.5 xl:text-xs 2xl:px-3 2xl:text-sm",
                 isActive(link.id)
                   ? "bg-[var(--accent)]/12 font-semibold text-[var(--accent)]"
                   : "text-[var(--muted)] hover:text-[var(--accent-bright)]"
