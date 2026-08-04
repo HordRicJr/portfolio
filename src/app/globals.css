@@ -1,0 +1,1167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Soft African → white: sand, clay, warm ink. No indigo. No gold flash. */
+:root,
+html.light {
+  --bg: #f7f4ef;
+  --bg-soft: #efe9e1;
+  --ink: #1f1a16;
+  --muted: #5c534a;
+  --accent: #8f5a45;
+  --accent-bright: #a56b52;
+  --earth: #7a6352;
+  --header-bg: rgba(247, 244, 239, 0.92);
+  --line: rgba(31, 26, 22, 0.12);
+  --card: #fffefb;
+  --card-border: rgba(31, 26, 22, 0.14);
+  --overlay: rgba(247, 244, 239, 0.82);
+  --on-accent: #fffaf6;
+  /* legacy aliases */
+  --gold: var(--accent);
+  --gold-bright: var(--accent-bright);
+  --africa-tint: invert(42%) sepia(18%) saturate(650%) hue-rotate(350deg) brightness(90%) contrast(85%);
+}
+
+html.dark {
+  --bg: #1a1613;
+  --bg-soft: #241e19;
+  --ink: #f4efe8;
+  --muted: #b8aea2;
+  --accent: #c4896e;
+  --accent-bright: #d4a08a;
+  --earth: #a8907c;
+  --header-bg: rgba(26, 22, 19, 0.9);
+  --line: rgba(244, 239, 232, 0.12);
+  --card: #2a231d;
+  --card-border: rgba(244, 239, 232, 0.14);
+  --overlay: rgba(26, 22, 19, 0.78);
+  --on-accent: #1a1613;
+  --gold: var(--accent);
+  --gold-bright: var(--accent-bright);
+  --africa-tint: invert(78%) sepia(12%) saturate(450%) hue-rotate(350deg) brightness(95%) contrast(90%);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.7;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--ink);
+}
+
+.flight-deck {
+  isolation: isolate;
+}
+
+.cabin-vignette {
+  background:
+    radial-gradient(
+      ellipse 88% 72% at 50% 42%,
+      transparent 28%,
+      var(--overlay) 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--overlay),
+      transparent 16%,
+      transparent 84%,
+      var(--overlay)
+    );
+}
+
+.mask-frame {
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 12px 36px rgba(31, 26, 22, 0.08);
+  color: var(--ink);
+}
+
+.mask-frame p,
+.mask-frame li,
+.mask-frame span {
+  color: inherit;
+}
+
+.stair-page {
+  will-change: transform, opacity;
+  isolation: isolate;
+}
+
+.stair-page__inner {
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (max-width: 767px) {
+  .stair-page {
+    will-change: transform, opacity;
+  }
+}
+
+/* Left Africa altimeter — climb-only levels linked on the path */
+.africa-altimeter {
+  position: fixed;
+}
+
+.africa-level {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  width: 2.35rem;
+  height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.africa-level.is-active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.africa-level.is-done {
+  opacity: 0.92;
+}
+
+.africa-level--ground {
+  width: 2.9rem;
+  height: 2.9rem;
+  opacity: 0.85;
+}
+
+.africa-level--peak {
+  width: 3.1rem;
+  height: 3.1rem;
+  opacity: 0.8;
+  z-index: 3;
+}
+
+.africa-level--way {
+  width: 1.85rem;
+  height: 1.85rem;
+  opacity: 0.45;
+}
+
+.africa-level--takeoff.is-active,
+.africa-level--landing.is-active,
+.africa-level--peak.is-active {
+  opacity: 1;
+}
+
+.africa-level__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.africa-level__tag {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.1rem);
+  translate: -50% 0;
+  font-family: var(--font-display, inherit);
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.africa-level.is-active .africa-level__tag {
+  color: #e11d2e;
+}
+
+.africa-level.is-done .africa-level__tag {
+  color: #16a34a;
+}
+
+.africa-level__dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+}
+
+.africa-level__dot--red {
+  left: 14%;
+  top: 40%;
+  background: #e11d2e;
+  box-shadow: 0 0 5px rgba(225, 29, 46, 0.85);
+  animation: nav-blink 1s steps(1, end) infinite;
+}
+
+.africa-level__dot--green {
+  right: 14%;
+  top: 48%;
+  background: #16a34a;
+  box-shadow: 0 0 5px rgba(22, 163, 74, 0.85);
+  animation: nav-blink 1s steps(1, end) infinite;
+  animation-delay: 0.5s;
+}
+
+/* Africa stair pads — takeoff / waypoints / landing anchors for the flight curve */
+.stair-africa-pad {
+  width: clamp(3.25rem, 8vw, 5.5rem);
+  height: clamp(3.25rem, 8vw, 5.5rem);
+  opacity: 0.55;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.stair-africa-pad--takeoff,
+.stair-africa-pad--landing {
+  width: clamp(4.5rem, 11vw, 7rem);
+  height: clamp(4.5rem, 11vw, 7rem);
+  opacity: 0.85;
+}
+
+.stair-africa-pad--takeoff {
+  bottom: 8% !important;
+}
+
+.stair-africa-pad--landing {
+  bottom: 8% !important;
+}
+
+.stair-africa-pad__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.stair-africa-pad__dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+
+.stair-africa-pad__dot--red {
+  left: 18%;
+  top: 42%;
+  background: #e11d2e;
+  box-shadow: 0 0 6px rgba(225, 29, 46, 0.85);
+  animation: nav-blink 1s steps(1, end) infinite;
+}
+
+.stair-africa-pad__dot--green {
+  right: 18%;
+  top: 48%;
+  background: #16a34a;
+  box-shadow: 0 0 6px rgba(22, 163, 74, 0.85);
+  animation: nav-blink 1s steps(1, end) infinite;
+  animation-delay: 0.5s;
+}
+
+.stair-page[data-flight-phase="climb"] .stair-africa-pad--waypoint {
+  opacity: 0.62;
+}
+
+.stair-page[data-flight-phase="descent"] .stair-africa-pad--waypoint {
+  opacity: 0.62;
+}
+
+.flight-arc {
+  opacity: 0.95;
+}
+
+@media (max-width: 767px) {
+  .stair-page {
+    will-change: auto;
+  }
+  .stair-africa-pad--waypoint {
+    opacity: 0.35;
+  }
+  .flight-arc {
+    opacity: 0.85;
+  }
+}
+
+/* Diagonal flyover: bottom-left → top-right */
+.plane-flyover {
+  top: 62%;
+  left: -18%;
+  animation: plane-diagonal 2.6s cubic-bezier(0.35, 0, 0.2, 1) forwards;
+}
+
+@keyframes plane-diagonal {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-38deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(118vw, -72vh, 0) rotate(-28deg);
+    opacity: 0;
+  }
+}
+
+/* Aircraft nav lights — small red / green dots that blink */
+.nav-light {
+  display: block;
+  box-shadow: 0 0 4px 1px currentColor;
+}
+
+.nav-light--red {
+  background: #e11d2e;
+  color: #e11d2e;
+  animation: nav-blink 1s steps(1, end) infinite;
+}
+
+.nav-light--green {
+  background: #16a34a;
+  color: #16a34a;
+  animation: nav-blink 1s steps(1, end) infinite;
+  animation-delay: 0.5s;
+}
+
+@keyframes nav-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+.mission-beacon--pulse {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: mission-beacon-pulse 1.6s ease-out infinite;
+}
+
+@keyframes mission-beacon-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.mission-beacon-red {
+  background: #e11d2e;
+  box-shadow: 0 0 5px 1px rgba(225, 29, 46, 0.85);
+  animation: nav-blink 1s steps(1, end) infinite;
+}
+
+.mission-beacon-green {
+  background: #16a34a;
+  box-shadow: 0 0 5px 1px rgba(22, 163, 74, 0.85);
+  animation: nav-blink 1s steps(1, end) infinite;
+  animation-delay: 0.5s;
+}
+
+.africa-contrail {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    transparent
+  );
+  opacity: 0.7;
+  animation: africa-contrail-drift 2.8s ease-in-out infinite;
+}
+
+@keyframes africa-contrail-drift {
+  0%,
+  100% {
+    transform: translateX(-8%) scaleX(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(8%) scaleX(1.05);
+    opacity: 0.8;
+  }
+}
+
+.africa-node {
+  animation: africa-node-pulse 1.8s ease-in-out infinite;
+}
+
+.africa-node--red {
+  background: #e11d2e;
+  box-shadow: 0 0 6px 1px rgba(225, 29, 46, 0.9);
+}
+
+.africa-node--green {
+  background: #16a34a;
+  box-shadow: 0 0 6px 1px rgba(22, 163, 74, 0.9);
+}
+
+.africa-node--delay {
+  animation-delay: 0.45s;
+}
+
+@keyframes africa-node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.ambition-enter-flash {
+  animation: ambition-enter-flash 0.7s ease-out forwards;
+}
+
+@keyframes ambition-enter-flash {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* —— Ambition HUD: flight plan, radar, wake, trail, compass —— */
+.ambition-flight-plan {
+  position: fixed;
+  right: 0.75rem;
+  top: 5.5rem;
+  z-index: 45;
+  width: min(11.5rem, calc(100vw - 1.5rem));
+  pointer-events: none;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--header-bg) 94%, transparent);
+  backdrop-filter: blur(10px);
+  padding: 0.65rem 0.7rem 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(12px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.ambition-flight-plan.is-shown {
+  opacity: 0.92;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.ambition-flight-plan.is-shown.is-lit {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--card-border));
+}
+
+.ambition-flight-plan.is-mission-clear {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 1px color-mix(in srgb, #16a34a 35%, transparent);
+}
+
+.ambition-flight-plan__head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display, inherit);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ambition-mission-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.ambition-flight-plan__mission {
+  margin-top: 0.4rem;
+  font-size: 0.65rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.ambition-flight-plan__list {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  list-style: none;
+  padding: 0;
+}
+
+.ambition-flight-plan__item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.ambition-flight-plan__item.is-active {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.ambition-flight-plan__item.is-visited {
+  color: #16a34a;
+}
+
+.ambition-flight-plan__dot {
+  display: inline-flex;
+  height: 1.05rem;
+  width: 1.05rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--card-border);
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.ambition-flight-plan__item.is-active .ambition-flight-plan__dot {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.ambition-flight-plan__item.is-visited .ambition-flight-plan__dot {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.ambition-flight-plan__live {
+  margin-left: auto;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  animation: ambition-live-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes ambition-live-blink {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ambition-compass {
+  position: relative;
+  margin: 0.55rem auto 0.15rem;
+  height: 2.4rem;
+  width: 2.4rem;
+}
+
+.ambition-compass__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 9999px;
+}
+
+.ambition-compass__needle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 42%;
+  margin-left: -1px;
+  transform-origin: bottom center;
+  background: linear-gradient(to top, #e11d2e, #16a34a);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ambition-compass__hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 5px;
+  width: 5px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: var(--ink);
+}
+
+.ambition-strobe {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: -1.6rem;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  animation: ambition-enter-flash 0.52s ease-out forwards;
+}
+
+.ambition-mission-clear {
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed color-mix(in srgb, #16a34a 55%, transparent);
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #16a34a;
+  animation: ambition-clear-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ambition-clear-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ambition-wake {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 55% 28% at 50% 48%,
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.ambition-wake.is-on {
+  opacity: 1;
+  animation: ambition-wake-sweep 0.9s ease-out forwards;
+}
+
+@keyframes ambition-wake-sweep {
+  0% {
+    transform: scaleY(0.6);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scaleY(1.15);
+    opacity: 0;
+  }
+}
+
+.ambition-radar {
+  pointer-events: none;
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  z-index: 36;
+  width: min(42vw, 18rem);
+  height: min(42vw, 18rem);
+  translate: -50% -50%;
+}
+
+.ambition-radar span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 9999px;
+  animation: ambition-radar-ping 1.1s ease-out forwards;
+}
+
+.ambition-radar span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ambition-radar span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes ambition-radar-ping {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.ambition-trail {
+  pointer-events: none;
+  position: fixed;
+  right: 13.2rem;
+  top: 6.2rem;
+  bottom: 6rem;
+  z-index: 34;
+  width: 1px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+.ambition-trail.is-shown {
+  opacity: 0.85;
+  visibility: visible;
+}
+
+.ambition-trail.is-shown.is-lit,
+.ambition-trail.is-shown.is-clear {
+  opacity: 1;
+}
+
+.ambition-trail__line {
+  position: absolute;
+  inset: 8% 0;
+  border-left: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.ambition-trail__node {
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: var(--line);
+  border: 1px solid var(--card-border);
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+.ambition-trail__node--ai {
+  top: 18%;
+}
+.ambition-trail__node--aviation {
+  top: 38%;
+}
+.ambition-trail__node--africa {
+  top: 58%;
+}
+.ambition-trail__node--impact {
+  top: 78%;
+}
+
+.ambition-trail__node.is-done {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.ambition-trail__node.is-active {
+  background: #e11d2e;
+  border-color: #e11d2e;
+  transform: scale(1.35);
+  box-shadow: 0 0 8px color-mix(in srgb, #e11d2e 55%, transparent);
+}
+
+.ambition-trail.is-clear .ambition-trail__line {
+  border-left-color: color-mix(in srgb, #16a34a 65%, transparent);
+}
+
+@media (max-width: 900px) {
+  .ambition-trail {
+    display: none;
+  }
+  .ambition-flight-plan {
+    top: auto;
+    bottom: 3.5rem;
+    right: 0.5rem;
+    width: 9.5rem;
+  }
+  .ambition-flight-plan.is-shown {
+    opacity: 0.95;
+  }
+  .ambition-radar {
+    width: min(55vw, 12rem);
+    height: min(55vw, 12rem);
+  }
+}
+
+/* Climb gauge altitude marks */
+.climb-alt-mark {
+  position: absolute;
+  right: 0;
+  translate: 0 -50%;
+  font-family: var(--font-display, inherit);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  opacity: 0.55;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.climb-alt-mark.is-done {
+  color: #16a34a;
+  opacity: 0.85;
+}
+
+.climb-alt-mark.is-active {
+  color: #e11d2e;
+  opacity: 1;
+  transform: translateX(2px) scale(1.08);
+}
+
+.takeoff-orbit__dash {
+  transition: stroke 0.2s linear;
+}
+
+.takeoff-orbit__glow {
+  transition: stroke 0.2s linear;
+}
+
+/* Skills orbit */
+.skills-orbit {
+  position: relative;
+  margin-inline: auto;
+  height: 11.5rem;
+  width: min(100%, 22rem);
+}
+
+.skills-orbit__hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  translate: -50% -50%;
+  border: 1px solid var(--card-border);
+  border-radius: 9999px;
+  background: var(--card);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.skills-orbit__ring {
+  position: absolute;
+  inset: 0;
+}
+
+.skills-orbit__ring--b {
+  inset: 10%;
+}
+
+.skills-orbit__chip {
+  position: absolute;
+  white-space: nowrap;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--ink);
+  animation: skills-orbit-float 5.5s ease-in-out infinite;
+}
+
+.skills-orbit__ring--a .skills-orbit__chip:nth-child(1) {
+  top: 0%;
+  left: 42%;
+}
+.skills-orbit__ring--a .skills-orbit__chip:nth-child(2) {
+  top: 14%;
+  left: 72%;
+  animation-delay: 0.35s;
+}
+.skills-orbit__ring--a .skills-orbit__chip:nth-child(3) {
+  top: 42%;
+  left: 86%;
+  animation-delay: 0.7s;
+}
+.skills-orbit__ring--a .skills-orbit__chip:nth-child(4) {
+  top: 74%;
+  left: 70%;
+  animation-delay: 1.05s;
+}
+.skills-orbit__ring--a .skills-orbit__chip:nth-child(5) {
+  top: 86%;
+  left: 38%;
+  animation-delay: 1.4s;
+}
+.skills-orbit__ring--a .skills-orbit__chip:nth-child(6) {
+  top: 68%;
+  left: 8%;
+  animation-delay: 1.75s;
+}
+.skills-orbit__ring--a .skills-orbit__chip:nth-child(7) {
+  top: 28%;
+  left: 2%;
+  animation-delay: 2.1s;
+}
+
+.skills-orbit__ring--b .skills-orbit__chip:nth-child(1) {
+  top: 8%;
+  left: 48%;
+  animation-delay: 0.2s;
+}
+.skills-orbit__ring--b .skills-orbit__chip:nth-child(2) {
+  top: 30%;
+  left: 78%;
+  animation-delay: 0.55s;
+}
+.skills-orbit__ring--b .skills-orbit__chip:nth-child(3) {
+  top: 62%;
+  left: 76%;
+  animation-delay: 0.9s;
+}
+.skills-orbit__ring--b .skills-orbit__chip:nth-child(4) {
+  top: 78%;
+  left: 42%;
+  animation-delay: 1.25s;
+}
+.skills-orbit__ring--b .skills-orbit__chip:nth-child(5) {
+  top: 58%;
+  left: 14%;
+  animation-delay: 1.6s;
+}
+.skills-orbit__ring--b .skills-orbit__chip:nth-child(6) {
+  top: 26%;
+  left: 16%;
+  animation-delay: 1.95s;
+}
+.skills-orbit__ring--b .skills-orbit__chip:nth-child(7) {
+  top: 46%;
+  left: 46%;
+  animation-delay: 2.3s;
+}
+
+@keyframes skills-orbit-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-orbit__chip,
+  .ambition-flight-plan__live,
+  .ambition-mission-clear {
+    animation: none !important;
+  }
+}
+
+/* Contact runway */
+.contact-runway {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0;
+}
+
+.contact-runway__strip {
+  flex: 1;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 10px,
+    transparent 10px 18px
+  );
+  opacity: 0.35;
+}
+
+.contact-runway__light {
+  height: 10px;
+  width: 10px;
+  border-radius: 9999px;
+  animation: africa-node-pulse 1.6s ease-in-out infinite;
+}
+
+.contact-runway__light--red {
+  background: #e11d2e;
+  box-shadow: 0 0 8px rgba(225, 29, 46, 0.85);
+}
+
+.contact-runway__light--green {
+  background: #16a34a;
+  box-shadow: 0 0 8px rgba(22, 163, 74, 0.85);
+  animation-delay: 0.4s;
+}
+
+.contact-runway__label {
+  position: absolute;
+  left: 50%;
+  top: -0.85rem;
+  translate: -50% 0;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.africa-watermark {
+  pointer-events: none;
+  color: var(--earth);
+  opacity: 0.1;
+}
+
+html.dark .africa-watermark {
+  opacity: 0.14;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.field {
+  margin-top: 0.25rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  padding: 0.65rem 0.85rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-accent);
+  transition: background 0.2s ease;
+}
+
+.btn-accent:hover {
+  background: var(--accent-bright);
+}
+
+.btn-accent:disabled {
+  opacity: 0.6;
+}
+
+/* Cinematic copy over 3D: no card chrome */
+.deck-copy {
+  color: var(--ink);
+  text-shadow:
+    0 1px 0 rgba(255, 250, 245, 0.55),
+    0 8px 28px rgba(26, 18, 12, 0.28);
+}
+
+.deck-copy h1,
+.deck-copy h2,
+.deck-copy h3 {
+  text-shadow:
+    0 2px 0 rgba(255, 250, 245, 0.4),
+    0 12px 40px rgba(26, 18, 12, 0.35);
+}
+
+.deck-copy .mask-frame {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Legacy class bridges (admin + older markup) */
+[class*="text-gold-soft"],
+[class*="text-gold-bright"],
+.text-gold-soft,
+.text-gold-bright {
+  color: var(--accent) !important;
+}
+[class*="text-white"] {
+  color: var(--ink) !important;
+}
+[class*="text-indigo-yoruba-100"],
+[class*="text-indigo-yoruba-200"],
+[class*="text-indigo-yoruba-300"] {
+  color: var(--muted) !important;
+}
+[class*="bg-indigo-yoruba-900"],
+[class*="bg-indigo-yoruba-800"],
+[class*="bg-indigo-yoruba-950"] {
+  background-color: var(--card) !important;
+  color: var(--ink);
+}
+[class*="border-white"],
+[class*="border-gold-soft"],
+[class*="border-indigo-yoruba"] {
+  border-color: var(--card-border) !important;
+}
+[class*="bg-gold-soft"]:not([class*="hover"]) {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+.hover\:bg-gold-bright:hover {
+  background-color: var(--accent-bright) !important;
+}
+.hover\:bg-gold-soft\/10:hover {
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent) !important;
+}
+[class*="text-indigo-yoruba-950"] {
+  color: var(--on-accent) !important;
+}

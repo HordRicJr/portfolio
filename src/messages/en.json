@@ -1,0 +1,267 @@
+{
+  "nav": {
+    "journey": "Journey",
+    "skills": "Skills",
+    "leadership": "Leadership",
+    "projects": "Work",
+    "certifications": "Certifications",
+    "events": "Events",
+    "book": "Book a call",
+    "contact": "Contact",
+    "cv": "Resume",
+    "admin": "Admin"
+  },
+  "hero": {
+    "eyebrow": "Lomé · Africa · World",
+    "ambition": "I connect Made in Africa, aviation, and artificial intelligence through products and communities, to help take off African solutions that are useful, scalable, and powered by local talent.",
+    "pillars": {
+      "africa": "Made in Africa",
+      "aviation": "Aviation",
+      "community": "AI & communities"
+    },
+    "flightPlan": {
+      "title": "Flight plan",
+      "africa": "Africa",
+      "aviation": "Aviation",
+      "ai": "AI",
+      "impact": "Impact",
+      "mission": "Visit all 4 pillars to clear the mission.",
+      "missionComplete": "Mission clear",
+      "active": "Live"
+    },
+    "altitudeMarks": {
+      "impact": "IM",
+      "africa": "AF",
+      "aviation": "AV",
+      "ai": "IA"
+    },
+    "ctaPrimary": "Take off",
+    "ctaSecondary": "Book a meeting",
+    "scrollHint": "Scroll down to climb the stairs",
+    "altitude": "Altitude",
+    "cabin": "Cabin",
+    "landing": "Landing",
+    "arrival": "Arrival",
+    "phaseTakeoff": "Takeoff",
+    "phaseClimb": "Climb",
+    "phaseCruise": "Cruise",
+    "phaseDescent": "Descent",
+    "phaseLanding": "Landing"
+  },
+  "world": {
+    "about": {
+      "label": "Deck 02",
+      "title": "About",
+      "subtitle": "Path, vision, and commitments."
+    },
+    "skills": {
+      "label": "Deck 03",
+      "title": "Skills",
+      "subtitle": "Technologies orbit this step. Mobile, cloud, AI, and product."
+    },
+    "msa": {
+      "label": "Deck 05",
+      "title": "Microsoft Student Ambassador",
+      "subtitle": "Community leadership, Azure, mentoring, and continental events."
+    },
+    "vision": {
+      "label": "Deck 07",
+      "title": "Vision",
+      "subtitle": "A lasting bridge between Made in Africa, aviation, and artificial intelligence. Real products for the continent and its diaspora."
+    }
+  },
+  "chapters": {
+    "takeoff": {
+      "label": "Deck 01",
+      "title": "Takeoff"
+    },
+    "africa": {
+      "label": "Deck 02",
+      "title": "Made in Africa",
+      "subtitle": "Continental products, markets, and diaspora connectivity."
+    },
+    "aviation": {
+      "label": "Deck 06",
+      "title": "Aviation & AI",
+      "subtitle": "Air safety, field innovation, and intelligent systems."
+    },
+    "art": {
+      "label": "Deck 04",
+      "title": "Culture & advocacy",
+      "subtitle": "Yoruba heritage, creative work, and public engagement."
+    },
+    "tech": {
+      "label": "Deck 04",
+      "title": "Projects",
+      "subtitle": "Each build presented as architectural structure."
+    }
+  },
+  "msa": {
+    "label": "MSA Senior"
+  },
+  "objectives": {
+    "title": "Priorities"
+  },
+  "skills": {
+    "label": "Skills deck",
+    "title": "Stacks & skills",
+    "subtitle": "Product, engineering, and tools to ship scalable solutions.",
+    "categories": [
+      {
+        "title": "Web development",
+        "items": ["React", "Next.js"]
+      },
+      {
+        "title": "Mobile",
+        "items": ["Flutter", "Dart", "GetX"]
+      },
+      {
+        "title": "Backend",
+        "items": ["FastAPI", "Spring Boot", "Microservices", "Swagger"]
+      },
+      {
+        "title": "Databases",
+        "items": ["PostgreSQL", "MySQL", "Oracle", "Firebase", "Supabase"]
+      },
+      {
+        "title": "Cloud & DevOps",
+        "items": ["Azure", "Docker", "GitHub"]
+      },
+      {
+        "title": "AI",
+        "items": ["Microsoft Foundry", "Hugging Face", "Azure AI", "CLIP", "Chatbots", "Speech"]
+      },
+      {
+        "title": "Power Platform",
+        "items": ["Power Apps"]
+      },
+      {
+        "title": "Product & project",
+        "items": ["Product Management", "Project Manager", "Agile", "Jira", "Trello"]
+      },
+      {
+        "title": "Soft skills",
+        "items": ["Needs analysis", "Teamwork", "Initiative", "Continuous improvement"]
+      }
+    ]
+  },
+  "leadership": {
+    "label": "Impact",
+    "title": "Leadership & community impact",
+    "subtitle": "Building tech communities, mentoring talent, and driving student initiatives.",
+    "items": [
+      {
+        "role": "Lead",
+        "title": "MSA UL",
+        "period": "2024 to present",
+        "text": "Leading the Microsoft Student Ambassadors community at Université de Lomé: Azure workshops, events, and member mentoring."
+      },
+      {
+        "role": "Vice President",
+        "title": "Computer Engineering Club EPL",
+        "period": "2024 to present",
+        "text": "Student leadership at École Polytechnique de Lomé: projects, contests, and campus tech culture."
+      },
+      {
+        "role": "Former co-lead",
+        "title": "Tech Community Club UL",
+        "period": "2025",
+        "text": "Co-led Tech Community Club UL to connect students around skills sharing and real projects."
+      },
+      {
+        "role": "Active member & coordinator",
+        "title": "Microsoft Student Ambassadors Togo",
+        "period": "2025 to present",
+        "text": "Active member of the MSA Togo community and event coordinator: Azure / AI workshops, mentoring, and Microsoft Build Lomé 2026 organization."
+      },
+      {
+        "role": "Volunteer & active member",
+        "title": "GDG Lomé",
+        "period": "2024 to present",
+        "text": "Volunteer and active member of Google Developer Group Lomé: meetups, event support, and sharing around development and the Google ecosystem."
+      }
+    ]
+  },
+  "events": {
+    "title": "Events",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "upcomingEmpty": "No upcoming events right now.",
+    "pastEmpty": "No past events yet.",
+    "empty": "No published events yet."
+  },
+  "booking": {
+    "title": "Book a slot",
+    "subtitle": "Slots are available starting one day in advance. Choose a date and time.",
+    "notice": "In case of emergency, email me directly at",
+    "date": "Date",
+    "dateHint": "Format dd/mm/yyyy",
+    "time": "Time",
+    "name": "Name",
+    "email": "Email",
+    "topic": "Topic",
+    "message": "Message",
+    "submit": "Confirm meeting",
+    "success": "Request received. I’ll follow up shortly.",
+    "empty": "No slots available right now.",
+    "slot": "Slot",
+    "error": "Something went wrong. Please try again."
+  },
+  "contact": {
+    "title": "Summit",
+    "subtitle": "Clear skies. Let's talk.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "msa": "MSA profile",
+    "runway": "Landing runway",
+    "pillarsLabel": "Ambition heading"
+  },
+  "projects": {
+    "featured": "Featured",
+    "more": "More work",
+    "tech": "Stack"
+  },
+  "art": {
+    "items": [
+      {
+        "title": "Pilot of the Future",
+        "text": "Laureate ANAC Togo, Civil Aviation Safety Symposium (2025)."
+      },
+      {
+        "title": "EPL Crunch Time, 2nd prize",
+        "text": "Innovation contest, École Polytechnique de Lomé (2026)."
+      },
+      {
+        "title": "Drawing non-violence",
+        "text": "3rd prize, Sokodé (2020). Conflict prevention and human rights."
+      },
+      {
+        "title": "Advocacy plea against FGM",
+        "text": "Finalist, advocacy contest on female genital mutilation (2019)."
+      },
+      {
+        "title": "Babatunde, The price of elsewhere",
+        "text": "Novel in progress on West African migration dynamics."
+      }
+    ]
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "cv": {
+    "title": "Curriculum vitae",
+    "subtitle": "Download the French or English version.",
+    "download": "Download my resume",
+    "downloadFr": "French CV",
+    "downloadEn": "English CV",
+    "empty": "Resume coming soon."
+  },
+  "certifications": {
+    "label": "Credentials",
+    "title": "Certifications",
+    "subtitle": "Certificate and diploma",
+    "empty": "No certifications published yet.",
+    "download": "Download"
+  }
+}
