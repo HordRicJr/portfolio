@@ -5,6 +5,7 @@
     "leadership": "Leadership",
     "projects": "Réalisations",
     "certifications": "Certifications",
+    "moments": "Moments forts",
     "events": "Événements",
     "book": "Rendez-vous",
     "contact": "Contact",
@@ -266,5 +267,11 @@
     "download": "Télécharger",
     "open": "Ouvrir",
     "preview": "Aperçu"
+  },
+  "moments": {
+    "label": "Galerie",
+    "title": "Moments forts",
+    "subtitle": "Images et instants marquants du parcours.",
+    "empty": "Aucun moment publié pour le moment."
   }
 }

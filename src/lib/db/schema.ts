@@ -93,3 +93,18 @@ export const certifications = sqliteTable("certifications", {
   sortOrder: integer("sort_order").default(0),
   createdAt: text("created_at").notNull(),
 });
+
+/** Highlight moments — photo gallery with bilingual titles. */
+export const moments = sqliteTable("moments", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  titleFr: text("title_fr").notNull(),
+  titleEn: text("title_en").notNull(),
+  captionFr: text("caption_fr").default(""),
+  captionEn: text("caption_en").default(""),
+  imageUrl: text("image_url").notNull(),
+  location: text("location"),
+  takenAt: text("taken_at"),
+  sortOrder: integer("sort_order").default(0),
+  published: integer("published", { mode: "boolean" }).default(true),
+  createdAt: text("created_at").notNull(),
+});

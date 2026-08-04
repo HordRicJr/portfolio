@@ -1196,6 +1196,27 @@ html.dark .africa-watermark {
   background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
+.moment-stage {
+  background: var(--bg-soft);
+}
+
+.moment-stage__img {
+  display: block;
+}
+
+.moment-thumb {
+  border-color: var(--line);
+}
+
+.moment-thumb:hover,
+.moment-thumb.is-active {
+  border-color: var(--gold);
+}
+
+.moment-thumb.is-active {
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
 @media (max-width: 640px) {
   .doc-preview__frame {
     min-height: 420px;

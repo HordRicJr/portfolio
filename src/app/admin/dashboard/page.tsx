@@ -8,8 +8,9 @@ import {
   events,
   appointmentSlots,
   certifications,
+  moments,
 } from "@/lib/db/schema";
-import { asc } from "drizzle-orm";
+import { asc, desc } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,10 @@ export default async function AdminDashboardPage() {
       .select()
       .from(certifications)
       .orderBy(asc(certifications.sortOrder), asc(certifications.id));
+    const momentRows = await db
+      .select()
+      .from(moments)
+      .orderBy(asc(moments.sortOrder), desc(moments.id));
 
     return (
       <AdminDashboard
@@ -45,6 +50,7 @@ export default async function AdminDashboardPage() {
         events={eventRows}
         slots={slotRows}
         certifications={certificationRows}
+        moments={momentRows}
       />
     );
   } catch (err) {
@@ -56,6 +62,7 @@ export default async function AdminDashboardPage() {
         events={[]}
         slots={[]}
         certifications={[]}
+        moments={[]}
       />
     );
   }

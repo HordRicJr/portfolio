@@ -53,6 +53,7 @@ const SECTION_IDS = [
   "art",
   "projects",
   "events",
+  "moments",
   "certifications",
   "booking",
   "contact",

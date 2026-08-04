@@ -12,6 +12,7 @@ import {
   Trash2,
   FileText,
   Award,
+  Camera,
 } from "lucide-react";
 
 type Profile = {
@@ -63,12 +64,24 @@ type Certification = {
   fileUrl: string;
 };
 
+type Moment = {
+  id: number;
+  titleFr: string;
+  titleEn: string;
+  captionFr: string | null;
+  captionEn: string | null;
+  imageUrl: string;
+  location: string | null;
+  takenAt: string | null;
+};
+
 type Props = {
   profile: Profile;
   projects: Project[];
   events: EventRow[];
   slots: Slot[];
   certifications: Certification[];
+  moments: Moment[];
 };
 
 export function AdminDashboard({
@@ -77,10 +90,11 @@ export function AdminDashboard({
   events,
   slots,
   certifications,
+  moments,
 }: Props) {
   const router = useRouter();
   const [tab, setTab] = useState<
-    "bio" | "cv" | "certs" | "projects" | "events" | "slots"
+    "bio" | "cv" | "certs" | "moments" | "projects" | "events" | "slots"
   >("bio");
   const [bio, setBio] = useState({
     headlineFr: profile?.headlineFr ?? "",
@@ -104,6 +118,15 @@ export function AdminDashboard({
     year: "",
   });
   const [certFile, setCertFile] = useState<File | null>(null);
+  const [momentForm, setMomentForm] = useState({
+    titleFr: "",
+    titleEn: "",
+    captionFr: "",
+    captionEn: "",
+    location: "",
+    takenAt: "",
+  });
+  const [momentFile, setMomentFile] = useState<File | null>(null);
 
   const [projectForm, setProjectForm] = useState({
     slug: "",
@@ -265,10 +288,51 @@ export function AdminDashboard({
     router.refresh();
   }
 
+  async function addMoment(e: React.FormEvent) {
+    e.preventDefault();
+    if (!momentFile) {
+      setMessage("Choisis une image (JPG, PNG, WEBP)");
+      return;
+    }
+    const body = new FormData();
+    body.append("file", momentFile);
+    body.append("titleFr", momentForm.titleFr);
+    body.append("titleEn", momentForm.titleEn);
+    body.append("captionFr", momentForm.captionFr);
+    body.append("captionEn", momentForm.captionEn);
+    body.append("location", momentForm.location);
+    body.append("takenAt", momentForm.takenAt);
+    const res = await fetch("/api/moments", { method: "POST", body });
+    if (!res.ok) {
+      const err = (await res.json().catch(() => null)) as {
+        detail?: string;
+      } | null;
+      setMessage(err?.detail ? `Erreur moment: ${err.detail}` : "Erreur moment");
+      return;
+    }
+    setMomentForm({
+      titleFr: "",
+      titleEn: "",
+      captionFr: "",
+      captionEn: "",
+      location: "",
+      takenAt: "",
+    });
+    setMomentFile(null);
+    setMessage("Moment fort publié");
+    router.refresh();
+  }
+
+  async function deleteMoment(id: number) {
+    await fetch(`/api/moments?id=${id}`, { method: "DELETE" });
+    router.refresh();
+  }
+
   const tabs = [
     { id: "bio" as const, label: "Bio", icon: UserRound },
     { id: "cv" as const, label: "CV", icon: FileText },
     { id: "certs" as const, label: "Certifs", icon: Award },
+    { id: "moments" as const, label: "Moments", icon: Camera },
     { id: "projects" as const, label: "Projets", icon: FolderKanban },
     { id: "events" as const, label: "Events", icon: CalendarDays },
     { id: "slots" as const, label: "RDV", icon: Clock3 },
@@ -509,6 +573,147 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => deleteCertification(c.id)}
+                        className="rounded-full p-1.5 text-red-300 hover:bg-red-500/10"
+                        aria-label="Supprimer"
+                      >
+                        <Trash2 className="h-4 w-4" strokeWidth={1.75} />
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {tab === "moments" ? (
+            <div className="space-y-8">
+              <form onSubmit={addMoment} className="space-y-3">
+                <p className="text-sm text-indigo-yoruba-200">
+                  Publie un moment fort (image + titres FR/EN). Visible sur le
+                  portfolio.
+                </p>
+                <div className="grid gap-3 md:grid-cols-2">
+                  <label className="block text-sm">
+                    Titre FR
+                    <input
+                      required
+                      value={momentForm.titleFr}
+                      onChange={(e) =>
+                        setMomentForm({ ...momentForm, titleFr: e.target.value })
+                      }
+                      className="mt-1 w-full rounded-xl border border-white/10 bg-indigo-yoruba-900 px-3 py-2"
+                    />
+                  </label>
+                  <label className="block text-sm">
+                    Titre EN
+                    <input
+                      required
+                      value={momentForm.titleEn}
+                      onChange={(e) =>
+                        setMomentForm({ ...momentForm, titleEn: e.target.value })
+                      }
+                      className="mt-1 w-full rounded-xl border border-white/10 bg-indigo-yoruba-900 px-3 py-2"
+                    />
+                  </label>
+                  <label className="block text-sm md:col-span-2">
+                    Légende FR
+                    <textarea
+                      value={momentForm.captionFr}
+                      onChange={(e) =>
+                        setMomentForm({
+                          ...momentForm,
+                          captionFr: e.target.value,
+                        })
+                      }
+                      rows={2}
+                      className="mt-1 w-full rounded-xl border border-white/10 bg-indigo-yoruba-900 px-3 py-2"
+                    />
+                  </label>
+                  <label className="block text-sm md:col-span-2">
+                    Légende EN
+                    <textarea
+                      value={momentForm.captionEn}
+                      onChange={(e) =>
+                        setMomentForm({
+                          ...momentForm,
+                          captionEn: e.target.value,
+                        })
+                      }
+                      rows={2}
+                      className="mt-1 w-full rounded-xl border border-white/10 bg-indigo-yoruba-900 px-3 py-2"
+                    />
+                  </label>
+                  <label className="block text-sm">
+                    Lieu
+                    <input
+                      value={momentForm.location}
+                      onChange={(e) =>
+                        setMomentForm({
+                          ...momentForm,
+                          location: e.target.value,
+                        })
+                      }
+                      className="mt-1 w-full rounded-xl border border-white/10 bg-indigo-yoruba-900 px-3 py-2"
+                    />
+                  </label>
+                  <label className="block text-sm">
+                    Date
+                    <input
+                      value={momentForm.takenAt}
+                      onChange={(e) =>
+                        setMomentForm({ ...momentForm, takenAt: e.target.value })
+                      }
+                      placeholder="2026-06"
+                      className="mt-1 w-full rounded-xl border border-white/10 bg-indigo-yoruba-900 px-3 py-2"
+                    />
+                  </label>
+                </div>
+                <label className="block text-sm">
+                  Image
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"
+                    required
+                    onChange={(e) =>
+                      setMomentFile(e.target.files?.[0] ?? null)
+                    }
+                    className="mt-1 block w-full text-sm text-indigo-yoruba-200 file:mr-3 file:rounded-full file:border-0 file:bg-gold-soft file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-yoruba-950"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold-soft px-4 py-2 text-sm font-medium text-indigo-yoruba-950"
+                >
+                  <Plus className="h-4 w-4" strokeWidth={1.75} />
+                  Publier
+                </button>
+              </form>
+
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {moments.map((m) => (
+                  <li
+                    key={m.id}
+                    className="overflow-hidden rounded-xl border border-white/10"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={m.imageUrl}
+                      alt={m.titleFr}
+                      className="h-36 w-full object-cover"
+                    />
+                    <div className="flex items-start justify-between gap-2 px-3 py-2">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-white">
+                          {m.titleFr}
+                        </p>
+                        <p className="truncate text-xs text-indigo-yoruba-300">
+                          {[m.location, m.takenAt].filter(Boolean).join(" · ") ||
+                            "Moment"}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => deleteMoment(m.id)}
                         className="rounded-full p-1.5 text-red-300 hover:bg-red-500/10"
                         aria-label="Supprimer"
                       >

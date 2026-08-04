@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { PortfolioExperience } from "@/components/PortfolioExperience";
 import { readyDb } from "@/lib/db";
 import {
@@ -7,6 +7,7 @@ import {
   events,
   appointmentSlots,
   certifications,
+  moments,
 } from "@/lib/db/schema";
 import { CV_EN, CV_FR } from "@/lib/cv-content";
 
@@ -58,6 +59,19 @@ function mapEvent(row: typeof events.$inferSelect) {
   };
 }
 
+function mapMoment(row: typeof moments.$inferSelect) {
+  return {
+    id: row.id,
+    titleFr: cleanText(row.titleFr),
+    titleEn: cleanText(row.titleEn),
+    captionFr: cleanText(row.captionFr ?? ""),
+    captionEn: cleanText(row.captionEn ?? ""),
+    imageUrl: row.imageUrl,
+    location: row.location ? cleanText(row.location) : null,
+    takenAt: row.takenAt,
+  };
+}
+
 async function loadData() {
   try {
     const db = await readyDb();
@@ -79,6 +93,11 @@ async function loadData() {
       .select()
       .from(certifications)
       .orderBy(asc(certifications.sortOrder), asc(certifications.id));
+    const momentRows = await db
+      .select()
+      .from(moments)
+      .where(eq(moments.published, true))
+      .orderBy(asc(moments.sortOrder), desc(moments.id));
 
     return {
       profileRow,
@@ -86,6 +105,7 @@ async function loadData() {
       eventRows: eventRows.map(mapEvent),
       slotRows,
       certificationRows,
+      momentRows: momentRows.map(mapMoment),
     };
   } catch (err) {
     console.error("DB load failed, run npm run db:seed", err);
@@ -95,6 +115,7 @@ async function loadData() {
       eventRows: [],
       slotRows: [],
       certificationRows: [],
+      momentRows: [],
     };
   }
 }
@@ -128,8 +149,13 @@ const fallbackProfile = {
 };
 
 export default async function HomePage() {
-  const { profileRow, projectRows, eventRows, slotRows, certificationRows } =
-    await loadData();
+  const {
+    profileRow,
+    projectRows,
+    eventRows,
+    certificationRows,
+    momentRows,
+  } = await loadData();
 
   const profile = {
     ...(profileRow ?? fallbackProfile),
@@ -155,6 +181,7 @@ export default async function HomePage() {
       projects={projectRows}
       events={eventRows}
       certifications={certificationRows}
+      moments={momentRows}
     />
   );
 }

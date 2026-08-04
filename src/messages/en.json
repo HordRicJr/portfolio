@@ -5,6 +5,7 @@
     "leadership": "Leadership",
     "projects": "Work",
     "certifications": "Certifications",
+    "moments": "Highlights",
     "events": "Events",
     "book": "Book a call",
     "contact": "Contact",
@@ -266,5 +267,11 @@
     "download": "Download",
     "open": "Open",
     "preview": "Preview"
+  },
+  "moments": {
+    "label": "Gallery",
+    "title": "Highlights",
+    "subtitle": "Images and defining moments along the journey.",
+    "empty": "No highlights published yet."
   }
 }

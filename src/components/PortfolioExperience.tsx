@@ -20,6 +20,10 @@ import {
   CertificationsSection,
   type CertificationItem,
 } from "@/components/CertificationsSection";
+import {
+  MomentsSection,
+  type MomentItem,
+} from "@/components/MomentsSection";
 import { EventsSection, type EventItem } from "@/components/EventsSection";
 import { BookingSection } from "@/components/BookingSection";
 import { getDictionary, type Locale } from "@/lib/i18n";
@@ -48,6 +52,7 @@ type Props = {
   projects: ProjectCard[];
   events: EventItem[];
   certifications: CertificationItem[];
+  moments: MomentItem[];
   initialLocale?: Locale;
 };
 
@@ -56,6 +61,7 @@ export function PortfolioExperience({
   projects,
   events,
   certifications,
+  moments,
   initialLocale = "fr",
 }: Props) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
@@ -70,7 +76,7 @@ export function PortfolioExperience({
       <InvertedLenisProvider>
         <AmbitionPillarProvider>
           <div className="relative min-h-screen text-[var(--ink)]">
-            <FlightChrome dict={dict} sectionCount={11} />
+            <FlightChrome dict={dict} sectionCount={12} />
             <AfricaWatermarks />
             <AmbitionFlightPlan dict={dict} />
             <SiteHeader
@@ -159,7 +165,16 @@ export function PortfolioExperience({
                 />
               </StairSection>
 
-              <StairSection id="certifications" stepIndex={8} wide>
+              <StairSection id="moments" stepIndex={8} wide>
+                <MomentsSection
+                  dict={dict}
+                  locale={locale}
+                  moments={moments}
+                  embedded
+                />
+              </StairSection>
+
+              <StairSection id="certifications" stepIndex={9} wide>
                 <CertificationsSection
                   dict={dict}
                   locale={locale}
@@ -168,7 +183,7 @@ export function PortfolioExperience({
                 />
               </StairSection>
 
-              <StairSection id="booking" stepIndex={9} wide>
+              <StairSection id="booking" stepIndex={10} wide>
                 <div className="space-y-10">
                   <CvSection
                     dict={dict}
@@ -186,7 +201,7 @@ export function PortfolioExperience({
                 </div>
               </StairSection>
 
-              <StairSection id="contact" stepIndex={10}>
+              <StairSection id="contact" stepIndex={11}>
                 <ContactSection
                   dict={dict}
                   locale={locale}
