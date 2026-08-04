@@ -804,7 +804,18 @@ body {
   border-left-color: color-mix(in srgb, #16a34a 65%, transparent);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
+  .ambition-flight-plan,
+  .ambition-trail,
+  .ambition-wake,
+  .ambition-radar,
+  .ambition-strobe,
+  .ambition-mission-clear {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
   .ambition-trail {
     display: none;
   }
@@ -857,6 +868,16 @@ body {
 
 .takeoff-orbit__glow {
   transition: stroke 0.2s linear;
+}
+
+@media (max-width: 767px) {
+  .takeoff-orbit {
+    /* Expand frame past content so V tips don't clip text/photo */
+    inset: -0.65rem !important;
+  }
+  .takeoff-orbit svg path {
+    stroke-width: 1.35;
+  }
 }
 
 /* Skills orbit */

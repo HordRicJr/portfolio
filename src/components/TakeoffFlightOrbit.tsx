@@ -8,8 +8,8 @@ import { Plane } from "lucide-react";
  * Small chevrons along each edge — still reads as a rectangle.
  */
 const V_RECT_PATH = (() => {
-  const inset = 3.2;
-  const amp = 0.95;
+  const inset = 1.8;
+  const amp = 0.85;
   const L = inset;
   const R = 100 - inset;
   const T = inset;
@@ -112,7 +112,7 @@ export function TakeoffFlightOrbit() {
 
   return (
     <div
-      className="takeoff-orbit pointer-events-none absolute inset-0 z-30"
+      className="takeoff-orbit pointer-events-none absolute inset-0 z-30 max-md:-inset-2 sm:inset-0"
       aria-hidden
     >
       <svg

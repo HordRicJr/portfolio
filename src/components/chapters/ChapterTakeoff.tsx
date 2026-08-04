@@ -39,7 +39,7 @@ export function ChapterTakeoff({ dict, locale, profile, embedded }: Props) {
       id={embedded ? undefined : "takeoff"}
       className={embedded ? "w-full" : "chapter-shell bg-hero-glow"}
     >
-      <div className="relative overflow-visible p-5 sm:p-7 md:p-9 lg:p-11">
+      <div className="relative overflow-visible px-7 py-9 sm:p-8 md:p-9 lg:p-11">
         <TakeoffFlightOrbit />
 
         <div className="relative z-10 grid items-center gap-5 sm:gap-7 md:grid-cols-[1.15fr_0.85fr] md:gap-8 lg:gap-10">

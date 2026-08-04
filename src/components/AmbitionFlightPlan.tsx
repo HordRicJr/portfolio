@@ -60,7 +60,7 @@ export function AmbitionFlightPlan({ dict }: Props) {
   };
 
   return (
-    <>
+    <div className="ambition-flight-root hidden md:contents">
       <div className={`ambition-wake${wake ? " is-on" : ""}`} aria-hidden />
       {radar ? (
         <div className="ambition-radar" aria-hidden>
@@ -147,6 +147,6 @@ export function AmbitionFlightPlan({ dict }: Props) {
           </div>
         ) : null}
       </aside>
-    </>
+    </div>
   );
 }
