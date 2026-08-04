@@ -14,10 +14,10 @@ const meta = await sharp(input).metadata();
 const w = meta.width ?? 1000;
 const h = meta.height ?? 1000;
 
-// Tight square around the face (upper band of the portrait)
-const size = Math.min(w, Math.floor(h * 0.36));
-const left = Math.max(0, Math.floor((w - size) / 2 + w * 0.01));
-const top = Math.max(0, Math.floor(h * 0.055));
+// Square source (640x640): face sits in the upper-middle band
+const size = Math.min(w, h, Math.floor(Math.min(w, h) * 0.58));
+const left = Math.max(0, Math.floor((w - size) / 2));
+const top = Math.max(0, Math.floor(h * 0.06));
 
 async function writePng(file, dim) {
   const dest = resolve(root, file);
@@ -37,4 +37,4 @@ await writePng("public/apple-icon.png", 180);
 await writePng("public/favicon-32.png", 32);
 await writePng("public/favicon-16.png", 16);
 
-console.log("favicon set from profile photo");
+console.log("favicon set", { w, h, size, left, top });
