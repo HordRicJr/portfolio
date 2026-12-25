@@ -10,20 +10,21 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const pathname = searchParams.get("path");
 
-  if (!pathname || pathname.includes("..")) {
+  // Only what the admin uploads for the public site, nothing else in the store.
+  if (!pathname || pathname.includes("..") || !/^(cv-|certs\/|moments\/)/.test(pathname)) {
     return NextResponse.json({ error: "Invalid path" }, { status: 400 });
   }
 
   try {
     const result = await readStoredFile(pathname);
-    if (!result || result.statusCode !== 200 || !result.stream) {
+    if (!result) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
     const filename = pathname.split("/").pop() || "file.pdf";
-    return new NextResponse(result.stream, {
+    return new NextResponse(result.body, {
       headers: {
-        "Content-Type": result.blob.contentType || "application/pdf",
+        "Content-Type": result.contentType,
         "Content-Disposition": `inline; filename="${filename}"`,
         "Cache-Control": "public, max-age=3600",
         "X-Content-Type-Options": "nosniff",

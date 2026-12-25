@@ -58,3 +58,6 @@ design-artifacts/
 # IDE
 .idea/
 .vscode/
+
+# Database backups (personal data)
+/data/*.json

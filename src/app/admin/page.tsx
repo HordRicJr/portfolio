@@ -1,14 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, LogIn } from "lucide-react";
+import { NamePrint, printSize } from "@/components/cloth/NamePrint";
+import { nameWords } from "@/lib/nameLetters";
+
+const OWNER = nameWords("ASSOUN Akomagni Kodjovi Rodrigue");
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isShown, setIsShown] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -21,7 +26,13 @@ export default function AdminLoginPage() {
     });
     setLoading(false);
     if (!res.ok) {
-      setError("Mot de passe invalide");
+      setError(
+        res.status === 429
+          ? "Trop d’essais. Réessayez dans 15 minutes."
+          : res.status === 503
+            ? "ADMIN_PASSWORD ou AUTH_SECRET manque sur le serveur."
+            : "Mot de passe incorrect."
+      );
       return;
     }
     router.push("/admin/dashboard");
@@ -29,34 +40,36 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-indigo-yoruba-950 px-4">
-      <form
-        onSubmit={onSubmit}
-        className="mask-frame w-full max-w-md rounded-2xl p-8"
-      >
-        <div className="mb-6 flex items-center gap-3 text-gold-soft">
-          <Lock className="h-5 w-5" strokeWidth={1.75} />
-          <h1 className="font-display text-2xl text-white">Admin ASSOUN</h1>
-        </div>
-        <label className="block text-sm text-indigo-yoruba-200">
-          Mot de passe
+    <main className="login">
+      <div className="login__cloth">
+        <NamePrint words={OWNER} dye={0} id="login" {...printSize(1100, 1400)} />
+      </div>
+      <form onSubmit={(e) => void onSubmit(e)}>
+        <h1>Administration</h1>
+        <label className="field">
+          <span>Mot de passe</span>
           <input
-            type="password"
+            type={isShown ? "text" : "password"}
+            autoComplete="current-password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-white/10 bg-indigo-yoruba-900 px-3 py-2.5 text-white outline-none focus:border-gold-soft/50"
+            aria-describedby="login-error"
           />
         </label>
-        {error ? <p className="mt-2 text-sm text-red-300">{error}</p> : null}
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-soft py-2.5 text-sm font-medium text-indigo-yoruba-950 hover:bg-gold-bright disabled:opacity-60"
-        >
-          <LogIn className="h-4 w-4" strokeWidth={1.75} />
-          Entrer
+        <label className="field field--check">
+          <input type="checkbox" checked={isShown} onChange={(e) => setIsShown(e.target.checked)} />
+          Afficher le mot de passe
+        </label>
+        <p className="login__error" id="login-error" role="alert">
+          {error}
+        </p>
+        <button type="submit" className="button" disabled={loading}>
+          {loading ? "Connexion…" : "Entrer"}
         </button>
+        <Link className="link" href="/">
+          Retour au site
+        </Link>
       </form>
     </main>
   );

@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { readyDb } from "@/lib/db";
 import { profile } from "@/lib/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { refreshSite } from "@/lib/revalidate";
 import { storePublicFile } from "@/lib/storage";
 
 export const runtime = "nodejs";
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
           };
 
     await db.update(profile).set(patch).where(eq(profile.id, existing.id));
+    refreshSite();
 
     return NextResponse.json({ ok: true, url: publicUrl, lang });
   } catch (err) {

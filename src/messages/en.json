@@ -1,277 +1,198 @@
 {
+  "meta": {
+    "title": "ASSOUN Akomagni Kodjovi Rodrigue, backend and AI developer in Lomé",
+    "description": "CEO of IJEAF, backend and AI developer in Lomé, intern at ANAC Togo, Senior Microsoft Student Ambassador and Africa Power Platform Country Lead. Projects, events, awards and résumé."
+  },
   "nav": {
-    "journey": "Journey",
+    "label": "Main navigation",
+    "skip": "Skip to content",
+    "home": "Home",
+    "projects": "Projects",
+    "cloth": "Your cloth",
     "skills": "Skills",
-    "leadership": "Leadership",
-    "projects": "Work",
-    "certifications": "Certifications",
-    "moments": "Highlights",
+    "journey": "Journey",
     "events": "Events",
-    "book": "Book a call",
     "contact": "Contact",
-    "cv": "Resume",
-    "admin": "Admin"
+    "book": "Book a call",
+    "menu": "Menu",
+    "close": "Close",
+    "switch": "Français",
+    "switchLabel": "Lire cette page en français"
   },
   "hero": {
-    "eyebrow": "Lomé · Africa · World",
-    "ambition": "I connect Made in Africa, aviation, and artificial intelligence through products and communities, to help take off African solutions that are useful, scalable, and powered by local talent.",
-    "pillars": {
-      "africa": "Made in Africa",
-      "aviation": "Aviation",
-      "community": "AI & communities"
-    },
-    "flightPlan": {
-      "title": "Flight plan",
-      "africa": "Africa",
-      "aviation": "Aviation",
-      "ai": "AI",
-      "impact": "Impact",
-      "mission": "Visit all 4 pillars to clear the mission.",
-      "missionComplete": "Mission clear",
-      "active": "Live"
-    },
-    "altitudeMarks": {
-      "impact": "IM",
-      "africa": "AF",
-      "aviation": "AV",
-      "ai": "IA"
-    },
-    "ctaPrimary": "Take off",
-    "ctaSecondary": "Book a meeting",
-    "scrollHint": "Scroll down to climb the stairs",
-    "altitude": "Altitude",
-    "cabin": "Cabin",
-    "landing": "Landing",
-    "arrival": "Arrival",
-    "phaseTakeoff": "Takeoff",
-    "phaseClimb": "Climb",
-    "phaseCruise": "Cruise",
-    "phaseDescent": "Descent",
-    "phaseLanding": "Landing"
+    "ctaProjects": "See the projects",
+    "ctaBook": "Book a call",
+    "ctaCv": "Download my résumé",
+    "ctaCloth": "Make a cloth in my name",
+    "photoAlt": "Portrait of ASSOUN Akomagni Kodjovi Rodrigue in a varsity jacket, wearing a conference badge",
+    "photoCaption": "Lomé, Togo",
+    "selvedge": "Genuine Akomagni wax, made in Lomé"
   },
-  "world": {
-    "about": {
-      "label": "Deck 02",
-      "title": "About",
-      "subtitle": "Path, vision, and commitments."
+  "wishes": {
+    "noel": {
+      "title": "Merry Christmas",
+      "open": "Open your gift",
+      "text": "May this Christmas find you close to the people you love, with plenty to share and plenty to laugh about.",
+      "send": "Pass it on",
+      "to": "Their first name",
+      "share": "a Christmas gift is waiting for you, wrapped in cloth from Lomé:"
     },
-    "skills": {
-      "label": "Deck 03",
-      "title": "Skills",
-      "subtitle": "Technologies orbit this step. Mobile, cloud, AI, and product."
+    "annee": {
+      "title": "Happy New Year",
+      "open": "Board for {year}",
+      "text": "May {year} take you far, and always bring you back to your loved ones.",
+      "send": "Put a name on the pass",
+      "to": "Name of passenger",
+      "share": "your boarding pass for {year} is ready:"
     },
-    "msa": {
-      "label": "Deck 05",
-      "title": "Microsoft Student Ambassador",
-      "subtitle": "Community leadership, Azure, mentoring, and continental events."
-    },
-    "vision": {
-      "label": "Deck 07",
-      "title": "Vision",
-      "subtitle": "A lasting bridge between Made in Africa, aviation, and artificial intelligence. Real products for the continent and its diaspora."
+    "from": "From {name}, in a cloth drawn by",
+    "yourName": "Your first name (optional)",
+    "whatsapp": "Send on WhatsApp",
+    "copy": "Copy the link",
+    "copied": "Link copied",
+    "download": "Download the pass",
+    "error": "The image could not be created. Try again in another browser.",
+    "close": "Close",
+    "pass": {
+      "you": "You",
+      "destination": "Wherever you go",
+      "days": "{days} days",
+      "topic": "Best wishes",
+      "notice": "Now boarding. Valid throughout {year}."
     }
   },
-  "chapters": {
-    "takeoff": {
-      "label": "Deck 01",
-      "title": "Takeoff"
-    },
-    "africa": {
-      "label": "Deck 02",
-      "title": "Made in Africa",
-      "subtitle": "Continental products, markets, and diaspora connectivity."
-    },
-    "aviation": {
-      "label": "Deck 06",
-      "title": "Aviation & AI",
-      "subtitle": "Air safety, field innovation, and intelligent systems."
-    },
-    "art": {
-      "label": "Deck 04",
-      "title": "Culture & advocacy",
-      "subtitle": "Yoruba heritage, creative work, and public engagement."
-    },
-    "tech": {
-      "label": "Deck 04",
-      "title": "Projects",
-      "subtitle": "Each build presented as architectural structure."
-    }
-  },
-  "msa": {
-    "label": "MSA Senior"
-  },
-  "objectives": {
-    "title": "Priorities"
+  "projects": {
+    "title": "Every project has its cloth",
+    "intro": "In Lomé, a wax cloth has a name and tells a story. I drew a pattern for each project, based on what it does.",
+    "filterLabel": "Filter projects",
+    "all": "All",
+    "ai": "AI",
+    "backend": "Backend",
+    "aviation": "Aviation",
+    "mobile": "Mobile",
+    "count": "projects",
+    "back": "All projects",
+    "motif": "The pattern",
+    "work": "The work",
+    "period": "Period",
+    "stack": "Technologies",
+    "award": "Award",
+    "links": "Links",
+    "code": "Source code on GitHub",
+    "site": "Visit the site",
+    "next": "Next project"
   },
   "skills": {
-    "label": "Skills deck",
-    "title": "Stacks & skills",
-    "subtitle": "Product, engineering, and tools to ship scalable solutions.",
-    "categories": [
-      {
-        "title": "Web development",
-        "items": ["React", "Next.js"]
-      },
-      {
-        "title": "Mobile",
-        "items": ["Flutter", "Dart", "GetX"]
-      },
-      {
-        "title": "Backend",
-        "items": ["FastAPI", "Spring Boot", "Microservices", "Swagger"]
-      },
-      {
-        "title": "Databases",
-        "items": ["PostgreSQL", "MySQL", "Oracle", "Firebase", "Supabase"]
-      },
-      {
-        "title": "Cloud & DevOps",
-        "items": ["Azure", "Docker", "GitHub"]
-      },
-      {
-        "title": "AI",
-        "items": ["Microsoft Foundry", "Hugging Face", "Azure AI", "CLIP", "Chatbots", "Speech"]
-      },
-      {
-        "title": "Power Platform",
-        "items": ["Power Apps"]
-      },
-      {
-        "title": "Product & project",
-        "items": ["Product Management", "Project Manager", "Agile", "Jira", "Trello"]
-      },
-      {
-        "title": "Soft skills",
-        "items": ["Needs analysis", "Teamwork", "Initiative", "Continuous improvement"]
-      }
-    ]
+    "title": "Skills",
+    "intro": "Pick an underlined technology to see the projects where I used it.",
+    "usedIn": "Used in",
+    "aiTools": "Everyday AI tools",
+    "languages": "Languages",
+    "languagesText": "Fluent French, intermediate English"
   },
-  "leadership": {
-    "label": "Impact",
-    "title": "Leadership & community impact",
-    "subtitle": "Building tech communities, mentoring talent, and driving student initiatives.",
-    "items": [
-      {
-        "role": "Lead",
-        "title": "MSA UL",
-        "period": "2024 to present",
-        "text": "Leading the Microsoft Student Ambassadors community at Université de Lomé: Azure workshops, events, and member mentoring."
-      },
-      {
-        "role": "Vice President",
-        "title": "Computer Engineering Club EPL",
-        "period": "2024 to present",
-        "text": "Student leadership at École Polytechnique de Lomé: projects, contests, and campus tech culture."
-      },
-      {
-        "role": "Former co-lead",
-        "title": "Tech Community Club UL",
-        "period": "2025",
-        "text": "Co-led Tech Community Club UL to connect students around skills sharing and real projects."
-      },
-      {
-        "role": "Active member & coordinator",
-        "title": "Microsoft Student Ambassadors Togo",
-        "period": "2025 to present",
-        "text": "Active member of the MSA Togo community and event coordinator: Azure / AI workshops, mentoring, and Microsoft Build Lomé 2026 organization."
-      },
-      {
-        "role": "Volunteer & active member",
-        "title": "GDG Lomé",
-        "period": "2024 to present",
-        "text": "Volunteer and active member of Google Developer Group Lomé: meetups, event support, and sharing around development and the Google ecosystem."
-      }
-    ]
+  "journey": {
+    "title": "The climb",
+    "intro": "Projects started, events and awards, added up since 2020. Move along the curve to see each step.",
+    "chartLabel": "Running total of projects, events and awards since 2020",
+    "project": "Project",
+    "event": "Event",
+    "award": "Award",
+    "experience": "Experience",
+    "education": "Education",
+    "awards": "Awards",
+    "volunteering": "Community work",
+    "list": "See the list of steps",
+    "listNote": "When only the year is known, the step sits in the middle of that year."
   },
   "events": {
-    "title": "Events",
+    "title": "On stage and behind the scenes",
+    "intro": "I organize, host and speak, in Togo, in Benin and online.",
     "upcoming": "Upcoming",
-    "past": "Past",
-    "upcomingEmpty": "No upcoming events right now.",
-    "pastEmpty": "No past events yet.",
-    "empty": "No published events yet."
+    "more": "Show earlier events",
+    "link": "Event page"
   },
-  "booking": {
-    "title": "Book a slot",
-    "subtitle": "Slots are available starting one day in advance. Choose a date and time.",
-    "notice": "In case of emergency, email me directly at",
-    "date": "Date",
-    "dateHint": "Format dd/mm/yyyy",
-    "time": "Time",
-    "name": "Name",
-    "email": "Email",
-    "topic": "Topic",
-    "message": "Message",
-    "submit": "Confirm meeting",
-    "success": "Request received. I’ll follow up shortly.",
-    "empty": "No slots available right now.",
-    "slot": "Slot",
-    "error": "Something went wrong. Please try again."
+  "proofs": {
+    "moments": "In pictures",
+    "certifications": "Certificates",
+    "open": "Enlarge",
+    "openFile": "Open the file",
+    "previous": "Previous",
+    "next": "Next",
+    "close": "Close"
+  },
+  "flight": {
+    "label": "Flight plan",
+    "takeoff": "Takeoff"
+  },
+  "nameCloth": {
+    "title": "A cloth in your name",
+    "intro": "Every letter has its own motif, from the aeroplane to the zemidjan. Type your full name: the cloth spells it, line after line.",
+    "label": "Your full name",
+    "download": "Download my cloth",
+    "note": "Phone-sized image. Your name stays in your browser.",
+    "error": "The image could not be created. Try again in another browser.",
+    "signature": "Genuine {name} wax, drawn in Lomé",
+    "legend": "The alphabet of this cloth",
+    "dye": "Change the dye",
+    "share": "Share",
+    "alphabet": ["aeroplane", "baobab", "cowrie", "djembe", "elephant", "flower", "gecko", "hut", "island", "jar", "kora", "lion", "mango", "nest", "orange", "pirogue", "quatrefoil", "radio", "sun", "tortoise", "ubuntu", "volcano", "Wi-Fi", "xylophone", "yo-yo", "zemidjan"]
   },
   "contact": {
-    "title": "Summit",
-    "subtitle": "Clear skies. Let's talk.",
+    "title": "Let’s work together",
+    "intro": "A project, an internship, a talk? Book 45 minutes or write to me.",
     "email": "Email",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "msa": "MSA profile",
-    "runway": "Landing runway",
-    "pillarsLabel": "Ambition heading"
+    "msa": "Microsoft Student Ambassador profile",
+    "cvFr": "Résumé in French",
+    "cvEn": "Résumé in English",
+    "pdf": "PDF"
   },
-  "projects": {
-    "featured": "Featured",
-    "more": "More work",
-    "tech": "Stack"
+  "booking": {
+    "title": "Book a slot",
+    "date": "Date",
+    "time": "Lomé time (GMT)",
+    "yourTime": "Your time:",
+    "taken": "booked",
+    "name": "Name",
+    "email": "Email",
+    "city": "Your city (optional)",
+    "topic": "Topic (optional)",
+    "message": "Message",
+    "messageHint": "10 characters minimum",
+    "submit": "Book",
+    "sending": "Sending",
+    "again": "Book another slot",
+    "pass": {
+      "title": "Boarding pass",
+      "sent": "Request sent. I will reply by email to confirm this slot.",
+      "status": "To be confirmed",
+      "home": "Your place",
+      "otherTitle": "Carte d’embarquement",
+      "homeCode": "YOU",
+      "notice": "Local times. Gate and confirmation by email.",
+      "labels": { "passenger": "Name of passenger", "from": "From", "to": "To", "flight": "Flight", "date": "Date", "departure": "Departs", "duration": "Length", "gate": "Gate", "boarding": "Boarding", "seat": "Seat", "sequence": "Seq.", "reference": "Reference", "ticket": "Electronic ticket (ETKT)", "topic": "Subject" },
+      "otherLabels": { "passenger": "Nom du passager", "from": "De", "to": "À", "flight": "Vol", "date": "Date", "departure": "Départ", "duration": "Durée", "gate": "Porte", "boarding": "Embarquement", "seat": "Place", "sequence": "Séq.", "reference": "Référence", "ticket": "Billet électronique (ETKT)", "topic": "Objet" },
+      "calendar": "Add to my calendar",
+      "download": "Download the pass",
+      "event": "Meeting with ASSOUN Rodrigue (to be confirmed)",
+      "error": "The image could not be created. Your request has been saved."
+    },
+    "errors": {
+      "taken": "That slot has just been booked. Pick another time.",
+      "tooSoon": "Pick a date from tomorrow onwards.",
+      "invalid": "Check the fields: name, email and a message of at least 10 characters.",
+      "rate": "Too many requests in a short time. Try again in an hour, or email me.",
+      "server": "The request could not be saved. Please email me directly."
+    }
   },
-  "art": {
-    "items": [
-      {
-        "title": "Pilot of the Future",
-        "text": "Laureate ANAC Togo, Civil Aviation Safety Symposium (2025)."
-      },
-      {
-        "title": "EPL Crunch Time, 2nd prize",
-        "text": "Innovation contest, École Polytechnique de Lomé (2026)."
-      },
-      {
-        "title": "Drawing non-violence",
-        "text": "3rd prize, Sokodé (2020). Conflict prevention and human rights."
-      },
-      {
-        "title": "Advocacy plea against FGM",
-        "text": "Finalist, advocacy contest on female genital mutilation (2019)."
-      },
-      {
-        "title": "Babatunde, The price of elsewhere",
-        "text": "Novel in progress on West African migration dynamics."
-      }
-    ]
+  "notFound": {
+    "title": "This page is not on the flight plan",
+    "text": "The address has changed or never existed.",
+    "home": "Back to the home page"
   },
   "footer": {
-    "rights": "All rights reserved."
-  },
-  "cv": {
-    "title": "Curriculum vitae",
-    "subtitle": "Readable preview of the resume, then download FR or EN.",
-    "download": "Download",
-    "open": "Open",
-    "downloadFr": "French CV",
-    "downloadEn": "English CV",
-    "empty": "Resume coming soon."
-  },
-  "certifications": {
-    "label": "Credentials",
-    "title": "Certifications",
-    "subtitle": "Pick a certificate to preview it (PDF or image).",
-    "empty": "No certifications published yet.",
-    "download": "Download",
-    "open": "Open",
-    "preview": "Preview"
-  },
-  "moments": {
-    "label": "Gallery",
-    "title": "Highlights",
-    "subtitle": "Small previews — click to open full size.",
-    "empty": "No highlights published yet."
+    "text": "Designed and built in Lomé.",
+    "top": "Back to top"
   }
 }

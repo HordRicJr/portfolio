@@ -1,16 +1,38 @@
 import { NextResponse } from "next/server";
 import { asc, eq } from "drizzle-orm";
+import { z } from "zod";
 import { readyDb } from "@/lib/db";
 import { certifications } from "@/lib/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { removeStoredFile, storePublicFile } from "@/lib/storage";
-import {
-  certContentType,
-  certFilename,
-  isAllowedCertFile,
-} from "@/lib/certMedia";
+import { refreshSite } from "@/lib/revalidate";
+import { removeStoredFile } from "@/lib/storage";
+import { UploadError, storeUpload } from "@/lib/uploads";
 
 export const runtime = "nodejs";
+
+const optionalText = z
+  .string()
+  .trim()
+  .transform((text) => text || null)
+  .optional();
+
+const schema = z.object({
+  titleFr: z.string().trim().min(1),
+  titleEn: z.string().trim().min(1),
+  issuer: optionalText,
+  year: optionalText,
+  sortOrder: z.coerce.number().int().optional(),
+});
+const patchSchema = schema.partial().extend({ id: z.coerce.number().int().positive() });
+
+const unauthorized = () => NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+const invalid = () => NextResponse.json({ error: "Le titre est obligatoire." }, { status: 400 });
+
+function failed(err: unknown) {
+  if (err instanceof UploadError) return NextResponse.json({ error: err.message }, { status: 400 });
+  console.error("[certifications] could not be saved", err);
+  return NextResponse.json({ error: "Server error" }, { status: 500 });
+}
 
 export async function GET() {
   const db = await readyDb();
@@ -22,95 +44,50 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+  if (!(await isAdminAuthenticated())) return unauthorized();
   try {
-    const form = await request.formData();
-    const file = form.get("file");
-    const titleFr = String(form.get("titleFr") || "").trim();
-    const titleEn = String(form.get("titleEn") || "").trim();
-    const issuer = String(form.get("issuer") || "").trim() || null;
-    const year = String(form.get("year") || "").trim() || null;
-
-    if (!titleFr || !titleEn) {
-      return NextResponse.json(
-        { error: "titleFr and titleEn required" },
-        { status: 400 }
-      );
-    }
-    if (!(file instanceof File)) {
-      return NextResponse.json(
-        { error: "PDF or image file required" },
-        { status: 400 }
-      );
-    }
-    if (!isAllowedCertFile(file)) {
-      return NextResponse.json(
-        { error: "Only PDF, JPG, PNG, WEBP or GIF allowed" },
-        { status: 400 }
-      );
-    }
-    if (file.size > 12 * 1024 * 1024) {
-      return NextResponse.json({ error: "Max 12MB" }, { status: 400 });
-    }
-
-    const contentType = certContentType(file);
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const filename = certFilename(file.name, contentType);
-    const fileUrl = await storePublicFile(
-      `certs/${filename}`,
-      buffer,
-      contentType
-    );
-
+    const { file, ...fields } = Object.fromEntries(await request.formData());
+    const parsed = schema.safeParse(fields);
+    if (!parsed.success) return invalid();
+    const fileUrl = await storeUpload(file, "certs");
     const db = await readyDb();
-    await db.insert(certifications).values({
-      titleFr,
-      titleEn,
-      issuer,
-      year,
-      fileUrl,
-      sortOrder: 0,
-      createdAt: new Date().toISOString(),
-    });
-
+    await db.insert(certifications).values({ ...parsed.data, fileUrl, createdAt: new Date().toISOString() });
+    refreshSite();
     return NextResponse.json({ ok: true, url: fileUrl }, { status: 201 });
   } catch (err) {
-    console.error("Cert upload failed:", err);
-    return NextResponse.json(
-      {
-        error: "Upload failed",
-        detail: err instanceof Error ? err.message : "unknown",
-      },
-      { status: 500 }
-    );
+    return failed(err);
+  }
+}
+
+/** Changes the fields that are sent; without a file, the current one stays. */
+export async function PATCH(request: Request) {
+  if (!(await isAdminAuthenticated())) return unauthorized();
+  try {
+    const { file, ...fields } = Object.fromEntries(await request.formData());
+    const parsed = patchSchema.safeParse(fields);
+    if (!parsed.success) return invalid();
+    const { id, ...changes } = parsed.data;
+    const db = await readyDb();
+    const [row] = await db.select().from(certifications).where(eq(certifications.id, id)).limit(1);
+    if (!row) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    const fileUrl = file ? await storeUpload(file, "certs") : row.fileUrl;
+    await db.update(certifications).set({ ...changes, fileUrl }).where(eq(certifications.id, id));
+    if (fileUrl !== row.fileUrl) await removeStoredFile(row.fileUrl);
+    refreshSite();
+    return NextResponse.json({ ok: true, url: fileUrl });
+  } catch (err) {
+    return failed(err);
   }
 }
 
 export async function DELETE(request: Request) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  const { searchParams } = new URL(request.url);
-  const id = Number(searchParams.get("id"));
+  if (!(await isAdminAuthenticated())) return unauthorized();
+  const id = Number(new URL(request.url).searchParams.get("id"));
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
-
   const db = await readyDb();
-  const [row] = await db
-    .select()
-    .from(certifications)
-    .where(eq(certifications.id, id))
-    .limit(1);
-
-  if (!row) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
-  }
-
-  await db.delete(certifications).where(eq(certifications.id, id));
+  const [row] = await db.delete(certifications).where(eq(certifications.id, id)).returning();
+  if (!row) return NextResponse.json({ error: "Not found" }, { status: 404 });
   await removeStoredFile(row.fileUrl);
-
+  refreshSite();
   return NextResponse.json({ ok: true });
 }

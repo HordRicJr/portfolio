@@ -1,0 +1,801 @@
+@tailwind base;
+
+/* Admin only. Same colours and type as the public site, in [lang]/site.css. */
+:root {
+  --ink: #1f1410;
+  --soft: #5b4d46;
+  --rule: #ddd3cc;
+  --stage: #f4eeea;
+  --laterite: #c0371b;
+  --palm: #0b6b4b;
+  --palm-deep: #084f38;
+  --sun: #f3b52b;
+  color-scheme: light;
+}
+
+body {
+  --display: var(--font-display), "Trebuchet MS", sans-serif;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 1.9rem + 2vw, 3.5rem);
+}
+
+h1::first-letter {
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.875rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+small {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--palm);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--palm);
+  background: var(--palm);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.button:hover {
+  border-color: var(--palm-deep);
+  background: var(--palm-deep);
+  color: #fff;
+}
+
+.button:disabled,
+.link:disabled {
+  opacity: 0.55;
+}
+
+.button--line {
+  background: #fff;
+  color: var(--palm);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--palm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+
+.link--danger {
+  color: var(--laterite);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+/* Menu */
+.desk {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100dvh;
+  padding: 1.75rem 0 1.25rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--rule);
+}
+
+.menu__name {
+  padding-inline: 1.5rem;
+  font-family: var(--display);
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.875rem;
+  padding: 0.375rem 1.5rem;
+  font-weight: 600;
+}
+
+.menu li a:hover {
+  background: var(--stage);
+}
+
+.menu li a[aria-current] {
+  background: var(--palm);
+  color: #fff;
+}
+
+.menu__count {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu__foot {
+  display: grid;
+  justify-items: start;
+  margin-top: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Page */
+.page {
+  display: grid;
+  align-content: start;
+  justify-items: stretch;
+  gap: 2.75rem;
+  width: 100%;
+  max-width: 72rem;
+  padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem) 7rem;
+}
+
+.page > section {
+  display: grid;
+  gap: 1rem;
+}
+
+.page > section > p {
+  max-width: 42rem;
+}
+
+.page .button,
+.page section > .link {
+  justify-self: start;
+}
+
+.page__head {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.page__head p {
+  max-width: 42rem;
+}
+
+.page__head .button {
+  margin-top: 0.5rem;
+}
+
+.test {
+  padding: 0.75rem 1rem;
+  background: var(--sun);
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--soft);
+}
+
+.tag {
+  padding: 0.0625rem 0.5rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+/* Lists */
+.lines > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.lines > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry {
+  min-width: 0;
+}
+
+.entry p {
+  color: var(--soft);
+}
+
+.entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  column-gap: 1.25rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.tiles > li {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.tile__picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--stage);
+  color: var(--soft);
+  font-family: var(--display);
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+a.tile__picture:hover {
+  outline: 3px solid var(--palm);
+}
+
+.tile__picture img {
+  object-fit: contain;
+}
+
+/* A PDF drawn in the page: every sheet fits the box, the next ones are below. */
+.pdf {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+.pdf canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+}
+
+.pdf canvas:only-child {
+  position: absolute;
+  inset: 0;
+}
+
+.pdf canvas + canvas {
+  margin-top: 1rem;
+}
+
+.pdf--failed {
+  display: grid;
+  place-items: center;
+  color: var(--soft);
+  font-family: var(--display);
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+.shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.75rem 1.125rem;
+  border: 2px solid var(--palm);
+  color: var(--palm);
+  font-weight: 700;
+}
+
+.shortcuts a::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(currentcolor 0 0) center / 100% 3px no-repeat,
+    linear-gradient(currentcolor 0 0) center / 3px 100% no-repeat;
+}
+
+.shortcuts a:hover {
+  background: var(--palm);
+  color: #fff;
+}
+
+.more summary {
+  min-height: 2.75rem;
+  color: var(--palm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.more[open] summary {
+  margin-bottom: 1rem;
+}
+
+/* The coupon: the part of the boarding pass that the agent keeps. */
+.coupons {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.coupon {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr) 11rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.875rem;
+  overflow: hidden;
+}
+
+.coupon__cloth {
+  position: relative;
+}
+
+.coupon__cloth svg {
+  position: absolute;
+  inset: 0;
+}
+
+.coupon__main {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.coupon__when time {
+  margin-right: 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.coupon__main h3 {
+  font-size: 1.375rem;
+}
+
+.coupon__topic {
+  font-weight: 600;
+}
+
+.coupon__message {
+  max-width: 42rem;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.coupon .actions {
+  margin-top: 0.75rem;
+}
+
+.coupon__stub {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-left: 2px dotted var(--ink);
+}
+
+.coupon__stub dt {
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.coupon__stub dd {
+  font-family: var(--font-print), monospace;
+  line-height: 1.3;
+}
+
+.coupon__stub .is-waiting {
+  color: var(--laterite);
+}
+
+.coupon__stub .is-done {
+  color: var(--palm);
+}
+
+/* Forms */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.125rem 1.25rem;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+.field > span,
+.field legend {
+  font-weight: 600;
+}
+
+.field--date > div {
+  display: grid;
+  grid-template-columns: 5fr 7fr 5fr;
+  gap: 0.375rem;
+}
+
+.field--date legend {
+  margin-bottom: 0.375rem;
+}
+
+:where(.field, .login) :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  border: 1.5px solid #8b7a71;
+  border-radius: 0;
+  background-color: #fff;
+}
+
+.field textarea {
+  /* Grows with the text where the browser can; the number of rows is the fallback. */
+  field-sizing: content;
+  min-height: 6rem;
+}
+
+.field--date :is(input, select) {
+  padding-inline: 0.5rem;
+}
+
+.field :disabled {
+  background: var(--stage);
+}
+
+.field--check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.field--check input {
+  width: 1.375rem;
+  min-height: 1.375rem;
+  accent-color: var(--palm);
+}
+
+.absence,
+.presentation {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.absence {
+  max-width: 34rem;
+  margin-bottom: 1rem;
+}
+
+.presentation {
+  gap: 2.5rem;
+}
+
+.languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: 2.5rem;
+}
+
+:is(.languages, .presentation) > section {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.drop {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 2px dashed var(--palm);
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop:hover,
+.drop--over {
+  background: #eef6f2;
+}
+
+.drop:focus-within {
+  outline: 3px solid var(--palm);
+  outline-offset: 2px;
+}
+
+.drop__picture {
+  position: relative;
+  height: min(16rem, 34dvh);
+}
+
+.drop__picture img {
+  object-fit: contain;
+}
+
+.drop__text {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+
+.editor {
+  width: min(46rem, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.editor h2:focus {
+  outline: none;
+}
+
+.editor::backdrop {
+  background: rgb(31 20 16 / 0.6);
+}
+
+.editor form {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-height: 100%;
+  padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 0;
+}
+
+.editor__english {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+}
+
+.editor__english summary {
+  min-height: 2.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editor__english > p {
+  margin-bottom: 1rem;
+  color: var(--soft);
+}
+
+.editor__error,
+.login__error {
+  color: var(--laterite);
+  font-weight: 600;
+}
+
+/* Always at hand, however long the form is. */
+.editor__bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+  background: #fff;
+}
+
+.toast {
+  position: fixed;
+  z-index: 10;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(30rem, calc(100vw - 2.5rem));
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.toast:empty {
+  display: none;
+}
+
+.toast--error {
+  background: var(--laterite);
+}
+
+.toast button {
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.toast :focus-visible {
+  outline-color: #fff;
+}
+
+/* Login */
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.login__cloth {
+  position: relative;
+  overflow: hidden;
+}
+
+.login__cloth svg {
+  position: absolute;
+  inset: 0;
+}
+
+.login form {
+  display: grid;
+  align-content: center;
+  justify-self: center;
+  gap: 1rem;
+  width: min(26rem, 100%);
+  padding: 2rem 1.25rem;
+}
+
+.login .link {
+  justify-self: start;
+}
+
+@media (max-width: 60rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .menu {
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0;
+    height: auto;
+    padding: 0.5rem 0 0;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    background: #fff;
+  }
+
+  .menu__name {
+    padding-inline: 1.25rem;
+    font-size: 1.375rem;
+  }
+
+  .menu__name span {
+    display: none;
+  }
+
+  .menu__foot {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding-inline: 0 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .menu ul {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu li {
+    flex-shrink: 0;
+  }
+
+  .menu li a {
+    padding-inline: 1.25rem;
+  }
+
+  .page {
+    padding-top: 1.75rem;
+  }
+}
+
+@media (max-width: 45rem) {
+  .lines > li {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .coupon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coupon__cloth {
+    height: 2.75rem;
+  }
+
+  .coupon__stub {
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px dotted var(--ink);
+    border-left: 0;
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 9rem 1fr;
+  }
+
+  .login form {
+    align-content: start;
+  }
+}

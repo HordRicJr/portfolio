@@ -1,277 +1,198 @@
 {
+  "meta": {
+    "title": "ASSOUN Akomagni Kodjovi Rodrigue, développeur backend et IA à Lomé",
+    "description": "CEO d’IJEAF, développeur backend et IA à Lomé, stagiaire à l’ANAC Togo, Microsoft Student Ambassador Senior et Country Lead Africa Power Platform. Projets, événements, distinctions et CV."
+  },
   "nav": {
-    "journey": "Parcours",
+    "label": "Navigation principale",
+    "skip": "Aller au contenu",
+    "home": "Accueil",
+    "projects": "Projets",
+    "cloth": "Votre pagne",
     "skills": "Compétences",
-    "leadership": "Leadership",
-    "projects": "Réalisations",
-    "certifications": "Certifications",
-    "moments": "Moments forts",
+    "journey": "Parcours",
     "events": "Événements",
-    "book": "Rendez-vous",
     "contact": "Contact",
-    "cv": "CV",
-    "admin": "Admin"
+    "book": "Rendez-vous",
+    "menu": "Menu",
+    "close": "Fermer",
+    "switch": "English",
+    "switchLabel": "Read this page in English"
   },
   "hero": {
-    "eyebrow": "Lomé · Afrique · Monde",
-    "ambition": "Je relie Made in Africa, aviation et intelligence artificielle en produits et en communautés, pour faire décoller des solutions africaines utiles, scalables et portées par les talents locaux.",
-    "pillars": {
-      "africa": "Made in Africa",
-      "aviation": "Aviation",
-      "community": "IA & communautés"
-    },
-    "flightPlan": {
-      "title": "Plan de vol",
-      "africa": "Afrique",
-      "aviation": "Aviation",
-      "ai": "IA",
-      "impact": "Impact",
-      "mission": "Visite les 4 piliers pour clarifier la mission.",
-      "missionComplete": "Mission claire",
-      "active": "En cours"
-    },
-    "altitudeMarks": {
-      "impact": "IM",
-      "africa": "AF",
-      "aviation": "AV",
-      "ai": "IA"
-    },
-    "ctaPrimary": "Décoller",
-    "ctaSecondary": "Prendre rendez-vous",
-    "scrollHint": "Descendez la molette pour monter l'escalier",
-    "altitude": "Altitude",
-    "cabin": "Cabine",
-    "landing": "Atterrissage",
-    "arrival": "Arrivée",
-    "phaseTakeoff": "Décollage",
-    "phaseClimb": "Montée",
-    "phaseCruise": "Croisière",
-    "phaseDescent": "Descente",
-    "phaseLanding": "Atterrissage"
+    "ctaProjects": "Voir les projets",
+    "ctaBook": "Prendre rendez-vous",
+    "ctaCv": "Télécharger le CV",
+    "ctaCloth": "Créer un pagne à mon nom",
+    "photoAlt": "Portrait d’ASSOUN Akomagni Kodjovi Rodrigue, en blouson, badge de conférence autour du cou",
+    "photoCaption": "Lomé, Togo",
+    "selvedge": "Véritable wax Akomagni, fait à Lomé"
   },
-  "world": {
-    "about": {
-      "label": "Palier 02",
-      "title": "À propos",
-      "subtitle": "Parcours, vision et engagements."
+  "wishes": {
+    "noel": {
+      "title": "Joyeux Noël",
+      "open": "Ouvrir votre cadeau",
+      "text": "Que ce Noël vous trouve près de ceux que vous aimez, avec de quoi partager et de quoi rire.",
+      "send": "Offrez-le à votre tour",
+      "to": "Prénom de votre proche",
+      "share": "un cadeau de Noël vous attend, emballé dans un pagne de Lomé :"
     },
-    "skills": {
-      "label": "Palier 03",
-      "title": "Compétences",
-      "subtitle": "Les technologies gravitent autour de cette marche. Mobile, cloud, IA et product."
+    "annee": {
+      "title": "Bonne année",
+      "open": "Embarquer pour {year}",
+      "text": "Que {year} vous emmène loin, et vous ramène toujours près des vôtres.",
+      "send": "Mettez un nom sur la carte",
+      "to": "Nom du passager",
+      "share": "votre carte d’embarquement pour {year} est prête :"
     },
-    "msa": {
-      "label": "Palier 05",
-      "title": "Microsoft Student Ambassador",
-      "subtitle": "Leadership communautaire, Azure, mentorat et événements continentaux."
-    },
-    "vision": {
-      "label": "Palier 07",
-      "title": "Vision",
-      "subtitle": "Un pont durable entre le Made in Africa, l'aviation et l'intelligence artificielle. Des produits concrets pour le continent et sa diaspora."
+    "from": "De la part de {name}, dans un pagne dessiné par",
+    "yourName": "Votre prénom (facultatif)",
+    "whatsapp": "Envoyer par WhatsApp",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "download": "Télécharger la carte",
+    "error": "L’image n’a pas pu être créée. Réessayez dans un autre navigateur.",
+    "close": "Fermer",
+    "pass": {
+      "you": "Vous",
+      "destination": "Partout où vous irez",
+      "days": "{days} jours",
+      "topic": "Meilleurs vœux",
+      "notice": "Embarquement immédiat. Carte valable toute l’année {year}."
     }
   },
-  "chapters": {
-    "takeoff": {
-      "label": "Palier 01",
-      "title": "Décollage"
-    },
-    "africa": {
-      "label": "Palier 02",
-      "title": "Made in Africa",
-      "subtitle": "Des produits du continent jusqu’aux marchés et à la diaspora."
-    },
-    "aviation": {
-      "label": "Palier 06",
-      "title": "Aviation & IA",
-      "subtitle": "Sûreté aérienne, innovation terrain et systèmes intelligents."
-    },
-    "art": {
-      "label": "Palier 04",
-      "title": "Culture & engagement",
-      "subtitle": "Héritage yoruba, création et plaidoyer."
-    },
-    "tech": {
-      "label": "Palier 04",
-      "title": "Projets",
-      "subtitle": "Chaque réalisation comme une structure architecturale."
-    }
-  },
-  "msa": {
-    "label": "MSA Senior"
-  },
-  "objectives": {
-    "title": "Priorités"
+  "projects": {
+    "title": "Chaque projet a son pagne",
+    "intro": "À Lomé, un pagne porte un nom et raconte quelque chose. J’ai dessiné un motif pour chaque projet, d’après ce qu’il fait.",
+    "filterLabel": "Filtrer les projets",
+    "all": "Tous",
+    "ai": "IA",
+    "backend": "Backend",
+    "aviation": "Aviation",
+    "mobile": "Mobile",
+    "count": "projets",
+    "back": "Tous les projets",
+    "motif": "Le motif",
+    "work": "Le travail",
+    "period": "Période",
+    "stack": "Technologies",
+    "award": "Distinction",
+    "links": "Liens",
+    "code": "Code source sur GitHub",
+    "site": "Visiter le site",
+    "next": "Projet suivant"
   },
   "skills": {
-    "label": "Palier compétences",
-    "title": "Stacks & compétences",
-    "subtitle": "Product, technique et outils pour livrer des solutions scalables.",
-    "categories": [
-      {
-        "title": "Dev web",
-        "items": ["React", "Next.js"]
-      },
-      {
-        "title": "Mobile",
-        "items": ["Flutter", "Dart", "GetX"]
-      },
-      {
-        "title": "Backend",
-        "items": ["FastAPI", "Spring Boot", "Microservices", "Swagger"]
-      },
-      {
-        "title": "Bases de données",
-        "items": ["PostgreSQL", "MySQL", "Oracle", "Firebase", "Supabase"]
-      },
-      {
-        "title": "Cloud & DevOps",
-        "items": ["Azure", "Docker", "GitHub"]
-      },
-      {
-        "title": "IA",
-        "items": ["Microsoft Foundry", "Hugging Face", "Azure AI", "CLIP", "Chatbots", "Speech"]
-      },
-      {
-        "title": "Power Platform",
-        "items": ["Power Apps"]
-      },
-      {
-        "title": "Product & projet",
-        "items": ["Product Management", "Project Manager", "Agile", "Jira", "Trello"]
-      },
-      {
-        "title": "Soft skills",
-        "items": ["Analyse des besoins", "Travail en équipe", "Initiative", "Amélioration continue"]
-      }
-    ]
+    "title": "Compétences",
+    "intro": "Choisissez une technologie soulignée pour voir les projets où je l’ai utilisée.",
+    "usedIn": "Utilisée dans",
+    "aiTools": "Outils d’IA au quotidien",
+    "languages": "Langues",
+    "languagesText": "Français courant, anglais intermédiaire"
   },
-  "leadership": {
-    "label": "Impact",
-    "title": "Leadership & impact communautaire",
-    "subtitle": "Animer des communautés tech, former et faire grandir les talents.",
-    "items": [
-      {
-        "role": "Lead",
-        "title": "MSA UL",
-        "period": "2024 à aujourd'hui",
-        "text": "Animation et coordination de la communauté Microsoft Student Ambassadors à l'Université de Lomé : ateliers Azure, événements et accompagnement des membres."
-      },
-      {
-        "role": "Vice-président",
-        "title": "Club Génie Informatique EPL",
-        "period": "2024 à aujourd'hui",
-        "text": "Leadership étudiant à l'École Polytechnique de Lomé : projets, tournois et initiatives pour renforcer la culture tech sur le campus."
-      },
-      {
-        "role": "Ex co-lead",
-        "title": "Tech Community Club UL",
-        "period": "2025",
-        "text": "Co-animation du Tech Community Club UL pour fédérer les étudiants autour du partage de compétences et de projets concrets."
-      },
-      {
-        "role": "Membre actif & coordinateur",
-        "title": "Microsoft Student Ambassadors Togo",
-        "period": "2025 à aujourd'hui",
-        "text": "Membre actif de la communauté MSA Togo et coordinateur d'événements : ateliers Azure / IA, mentorat et organisation de Microsoft Build Lomé 2026."
-      },
-      {
-        "role": "Bénévole & membre actif",
-        "title": "GDG Lomé",
-        "period": "2024 à aujourd'hui",
-        "text": "Bénévole et membre actif de Google Developer Group Lomé : participation aux meetups, soutien aux événements et partage autour du développement et de l'écosystème Google."
-      }
-    ]
+  "journey": {
+    "title": "La montée",
+    "intro": "Projets lancés, événements et distinctions, additionnés depuis 2020. Parcourez la courbe pour voir chaque étape.",
+    "chartLabel": "Courbe cumulée des projets, événements et distinctions depuis 2020",
+    "project": "Projet",
+    "event": "Événement",
+    "award": "Distinction",
+    "experience": "Expérience",
+    "education": "Formation",
+    "awards": "Distinctions",
+    "volunteering": "Engagement",
+    "list": "Voir la liste des étapes",
+    "listNote": "Quand seule l’année est connue, l’étape est placée au milieu de l’année."
   },
   "events": {
-    "title": "Événements",
+    "title": "Sur scène et en coulisses",
+    "intro": "J’organise, j’anime et je prends la parole, au Togo, au Bénin et en ligne.",
     "upcoming": "À venir",
-    "past": "Passés",
-    "upcomingEmpty": "Aucun événement à venir pour le moment.",
-    "pastEmpty": "Aucun événement passé pour le moment.",
-    "empty": "Aucun événement publié pour le moment."
+    "more": "Afficher les événements précédents",
+    "link": "Page de l’événement"
   },
-  "booking": {
-    "title": "Réserver un créneau",
-    "subtitle": "Les créneaux sont disponibles à partir d'une journée à l'avance. Choisissez la date et l'heure.",
-    "notice": "En cas d'urgence, écrivez-moi directement à",
-    "date": "Date",
-    "dateHint": "Format jj/mm/aaaa",
-    "time": "Heure",
-    "name": "Nom",
-    "email": "E-mail",
-    "topic": "Sujet",
-    "message": "Message",
-    "submit": "Confirmer le rendez-vous",
-    "success": "Demande reçue. Je vous recontacte rapidement.",
-    "empty": "Aucun créneau disponible pour le moment.",
-    "slot": "Créneau",
-    "error": "Erreur, réessayez sous peu."
+  "proofs": {
+    "moments": "En images",
+    "certifications": "Certificats",
+    "open": "Agrandir",
+    "openFile": "Ouvrir le fichier",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "close": "Fermer"
+  },
+  "flight": {
+    "label": "Plan de vol",
+    "takeoff": "Décollage"
+  },
+  "nameCloth": {
+    "title": "Un pagne à votre nom",
+    "intro": "Chaque lettre a son motif, de l’avion au zémidjan. Tapez votre nom complet : le tissu l’épelle, ligne après ligne.",
+    "label": "Votre nom complet",
+    "download": "Télécharger mon pagne",
+    "note": "Image au format téléphone. Votre nom reste dans votre navigateur.",
+    "error": "L’image n’a pas pu être créée. Réessayez dans un autre navigateur.",
+    "signature": "Véritable wax {name}, dessiné à Lomé",
+    "legend": "L’alphabet de ce pagne",
+    "dye": "Changer la teinture",
+    "share": "Partager",
+    "alphabet": ["avion", "baobab", "cauri", "djembé", "éléphant", "fleur", "gecko", "hutte", "île", "jarre", "kora", "lion", "mangue", "nid", "orange", "pirogue", "quatre-feuilles", "radio", "soleil", "tortue", "ubuntu", "volcan", "Wi-Fi", "xylophone", "yoyo", "zémidjan"]
   },
   "contact": {
-    "title": "Sommet",
-    "subtitle": "La vue est dégagée. Écrivons-nous.",
+    "title": "Travaillons ensemble",
+    "intro": "Un projet, un stage, une conférence ? Réservez 45 minutes ou écrivez-moi.",
     "email": "E-mail",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "msa": "Profil MSA",
-    "runway": "Piste d’atterrissage",
-    "pillarsLabel": "Cap d’ambition"
+    "msa": "Profil Microsoft Student Ambassador",
+    "cvFr": "CV en français",
+    "cvEn": "CV en anglais",
+    "pdf": "PDF"
   },
-  "projects": {
-    "featured": "À la une",
-    "more": "Autres réalisations",
-    "tech": "Stack"
+  "booking": {
+    "title": "Réserver un créneau",
+    "date": "Date",
+    "time": "Heure de Lomé (GMT)",
+    "yourTime": "Chez vous :",
+    "taken": "réservé",
+    "name": "Nom",
+    "email": "E-mail",
+    "city": "Votre ville (facultatif)",
+    "topic": "Sujet (facultatif)",
+    "message": "Message",
+    "messageHint": "10 caractères minimum",
+    "submit": "Réserver",
+    "sending": "Envoi en cours",
+    "again": "Réserver un autre créneau",
+    "pass": {
+      "title": "Carte d’embarquement",
+      "sent": "Demande envoyée. Je vous réponds par e-mail pour confirmer ce créneau.",
+      "status": "À confirmer",
+      "home": "Chez vous",
+      "otherTitle": "Boarding pass",
+      "homeCode": "ICI",
+      "notice": "Heures locales. Porte et confirmation par e-mail.",
+      "labels": { "passenger": "Nom du passager", "from": "De", "to": "À", "flight": "Vol", "date": "Date", "departure": "Départ", "duration": "Durée", "gate": "Porte", "boarding": "Embarquement", "seat": "Place", "sequence": "Séq.", "reference": "Référence", "ticket": "Billet électronique (ETKT)", "topic": "Objet" },
+      "otherLabels": { "passenger": "Name of passenger", "from": "From", "to": "To", "flight": "Flight", "date": "Date", "departure": "Departs", "duration": "Length", "gate": "Gate", "boarding": "Boarding", "seat": "Seat", "sequence": "Seq.", "reference": "Reference", "ticket": "Electronic ticket (ETKT)", "topic": "Subject" },
+      "calendar": "Ajouter à mon agenda",
+      "download": "Télécharger la carte",
+      "event": "Rendez-vous avec ASSOUN Rodrigue (à confirmer)",
+      "error": "L’image n’a pas pu être créée. Votre demande est bien enregistrée."
+    },
+    "errors": {
+      "taken": "Ce créneau vient d’être réservé. Choisissez une autre heure.",
+      "tooSoon": "Choisissez une date à partir de demain.",
+      "invalid": "Vérifiez les champs : nom, e-mail et message d’au moins 10 caractères.",
+      "rate": "Trop de demandes en peu de temps. Réessayez dans une heure ou écrivez-moi par e-mail.",
+      "server": "La demande n’a pas pu être enregistrée. Écrivez-moi directement par e-mail."
+    }
   },
-  "art": {
-    "items": [
-      {
-        "title": "Pilote du Futur",
-        "text": "Lauréat ANAC Togo, Symposium sur la sûreté de l’aviation civile (2025)."
-      },
-      {
-        "title": "Crunch Time EPL, 2e prix",
-        "text": "Concours d’innovation, École Polytechnique de Lomé (2026)."
-      },
-      {
-        "title": "Dessin non-violence",
-        "text": "3e prix, Sokodé (2020). Prévention des conflits et droits humains."
-      },
-      {
-        "title": "Plaidoirie contre les MGF",
-        "text": "Finaliste du concours de plaidoirie sur les mutilations génitales féminines (2019)."
-      },
-      {
-        "title": "Babatunde, Le prix de l’ailleurs",
-        "text": "Roman en cours sur les dynamiques migratoires en Afrique de l’Ouest."
-      }
-    ]
+  "notFound": {
+    "title": "Cette page n’est pas au plan de vol",
+    "text": "L’adresse a changé ou n’a jamais existé.",
+    "home": "Revenir à l’accueil"
   },
   "footer": {
-    "rights": "Tous droits réservés."
-  },
-  "cv": {
-    "title": "Curriculum vitae",
-    "subtitle": "Aperçu lisible du CV, puis téléchargement FR ou EN.",
-    "download": "Télécharger",
-    "open": "Ouvrir",
-    "downloadFr": "CV français",
-    "downloadEn": "CV anglais",
-    "empty": "CV bientôt disponible."
-  },
-  "certifications": {
-    "label": "Preuves",
-    "title": "Certifications",
-    "subtitle": "Choisissez un certificat pour en voir l’aperçu (PDF ou image).",
-    "empty": "Aucune certification publiée pour le moment.",
-    "download": "Télécharger",
-    "open": "Ouvrir",
-    "preview": "Aperçu"
-  },
-  "moments": {
-    "label": "Galerie",
-    "title": "Moments forts",
-    "subtitle": "Petites images — cliquez pour voir en grand.",
-    "empty": "Aucun moment publié pour le moment."
+    "text": "Conçu et développé à Lomé.",
+    "top": "Revenir en haut"
   }
 }

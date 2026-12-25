@@ -1,110 +1,153 @@
 import { NextResponse } from "next/server";
+import { and, eq, gte, lt } from "drizzle-orm";
 import { z } from "zod";
-import { desc, eq } from "drizzle-orm";
-import { getDb } from "@/lib/db";
-import { bookings, appointmentSlots } from "@/lib/db/schema";
+import {
+  BOOKING_TIMES,
+  SLOT_MINUTES,
+  firstBookableDay,
+  overlaps,
+  slotStart,
+  takenTimes,
+  type BookingError,
+} from "@/lib/booking";
+import { isAdminAuthenticated } from "@/lib/auth";
+import { bookingReference } from "@/lib/boardingPass";
+import { readyDb } from "@/lib/db";
+import { appointmentSlots, bookings } from "@/lib/db/schema";
 import { sendBookingNotification } from "@/lib/mail";
+import { clientIp, createRateLimiter } from "@/lib/rateLimit";
+
+const day = z.iso.date();
 
 const bodySchema = z.object({
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  time: z.string().regex(/^\d{2}:\d{2}$/),
-  name: z.string().min(2).max(120),
-  email: z.string().email(),
-  topic: z.string().max(200).optional(),
+  date: day,
+  time: z.enum(BOOKING_TIMES as [string, ...string[]]),
+  name: z.string().trim().min(2).max(120),
+  email: z.email().max(200),
+  topic: z.string().trim().max(200).optional(),
   message: z.string().trim().min(10).max(2000),
+  locale: z.enum(["fr", "en"]).default("fr"),
+  /** Hidden from people; only bots fill it in. */
+  website: z.string().optional(),
 });
 
-function startOfTomorrow() {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + 1);
-  return d;
+const HOUR = 60 * 60 * 1000;
+const isEmailLimited = createRateLimiter(5, HOUR);
+/** Higher: a campus or a mobile network can share one address between many people. */
+const isConnectionLimited = createRateLimiter(20, HOUR);
+
+const fail = (error: BookingError, status: number) => NextResponse.json({ error }, { status });
+
+/** Appointments and absences of that day. */
+function bookedOn(date: string) {
+  const next = new Date(slotStart(date, "00:00").getTime() + 24 * 60 * 60 * 1000);
+  return and(
+    eq(appointmentSlots.available, false),
+    gte(appointmentSlots.startsAt, date),
+    lt(appointmentSlots.startsAt, next.toISOString().slice(0, 10))
+  );
+}
+
+/** Only tells which times are taken, never by whom. */
+export async function GET(request: Request) {
+  const date = day.safeParse(new URL(request.url).searchParams.get("date"));
+  if (!date.success) return fail("invalid", 400);
+  try {
+    const db = await readyDb();
+    const rows = await db
+      .select({ startsAt: appointmentSlots.startsAt, endsAt: appointmentSlots.endsAt })
+      .from(appointmentSlots)
+      .where(bookedOn(date.data));
+    return NextResponse.json({ taken: takenTimes(date.data, rows) });
+  } catch (err) {
+    console.error("[booking] availability lookup failed", err);
+    return fail("server", 500);
+  }
 }
 
 export async function POST(request: Request) {
+  const parsed = bodySchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return fail("invalid", 400);
+  const data = parsed.data;
+
+  if (data.website) return NextResponse.json({ ok: true });
+  if (data.date < firstBookableDay(new Date())) return fail("tooSoon", 400);
+  if (isConnectionLimited(clientIp(request)) || isEmailLimited(data.email.toLowerCase())) return fail("rate", 429);
+
+  const startsAt = slotStart(data.date, data.time);
+  const createdAt = new Date().toISOString();
+  /** Printed on the visitor's boarding pass and quoted in the e-mails. */
+  let ticket: { reference: string; sequence: number };
+
   try {
-    const json = await request.json();
-    const data = bodySchema.parse(json);
-    const db = getDb();
+    const db = await readyDb();
+    const saved = await db.transaction(async (tx) => {
+      const sameDay = await tx
+        .select({ startsAt: appointmentSlots.startsAt, endsAt: appointmentSlots.endsAt, bookingId: bookings.id })
+        .from(appointmentSlots)
+        .leftJoin(bookings, eq(bookings.slotId, appointmentSlots.id))
+        .where(bookedOn(data.date));
+      if (sameDay.some((slot) => overlaps(slot, startsAt))) return null;
 
-    const startsAt = new Date(`${data.date}T${data.time}:00`);
-    if (Number.isNaN(startsAt.getTime())) {
-      return NextResponse.json({ error: "Date/heure invalide" }, { status: 400 });
-    }
-
-    const min = startOfTomorrow();
-    if (startsAt < min) {
-      return NextResponse.json(
-        {
-          error:
-            "Merci de choisir une date à partir de demain (au moins 1 jour à l'avance).",
-        },
-        { status: 400 }
-      );
-    }
-
-    const endsAt = new Date(startsAt.getTime() + 45 * 60 * 1000);
-    const now = new Date().toISOString();
-    const startsIso = startsAt.toISOString();
-
-    await db.insert(appointmentSlots).values({
-      startsAt: startsIso,
-      endsAt: endsAt.toISOString(),
-      timezone: "Africa/Lome",
-      available: false,
-      createdAt: now,
+      const [slot] = await tx
+        .insert(appointmentSlots)
+        .values({
+          startsAt: startsAt.toISOString(),
+          endsAt: new Date(startsAt.getTime() + SLOT_MINUTES * 60 * 1000).toISOString(),
+          timezone: "Africa/Lome",
+          available: false,
+          createdAt,
+        })
+        .returning({ id: appointmentSlots.id });
+      const [booking] = await tx
+        .insert(bookings)
+        .values({
+          slotId: slot.id,
+          name: data.name,
+          email: data.email,
+          topic: data.topic || null,
+          message: data.message,
+          status: "pending",
+          createdAt,
+        })
+        .returning({ id: bookings.id });
+      return { reference: bookingReference(booking.id), sequence: sameDay.filter((slot) => slot.bookingId).length + 1 };
     });
+    if (!saved) return fail("taken", 409);
+    ticket = saved;
+  } catch (err) {
+    console.error("[booking] could not be saved", err);
+    return fail("server", 500);
+  }
 
-    const recent = await db
-      .select()
-      .from(appointmentSlots)
-      .orderBy(desc(appointmentSlots.id))
-      .limit(5);
-    const created =
-      recent.find((r) => r.startsAt === startsIso) ?? recent[0] ?? null;
-
-    if (!created?.id) {
-      return NextResponse.json({ error: "Slot create failed" }, { status: 500 });
-    }
-
-    await db.insert(bookings).values({
-      slotId: created.id,
+  try {
+    await sendBookingNotification({
+      to: process.env.CONTACT_EMAIL || "assounrodrigue5@gmail.com",
       name: data.name,
       email: data.email,
-      topic: data.topic ?? null,
+      topic: data.topic,
       message: data.message,
-      status: "pending",
-      createdAt: now,
+      date: data.date,
+      time: data.time,
+      locale: data.locale,
+      reference: ticket.reference,
     });
-
-    // Mark slot taken (already inserted as unavailable)
-    await db
-      .update(appointmentSlots)
-      .set({ available: false })
-      .where(eq(appointmentSlots.id, created.id));
-
-    const notifyTo = process.env.CONTACT_EMAIL || "assounrodrigue5@gmail.com";
-    const slotLabel = `${data.date.split("-").reverse().join("/")} à ${data.time}`;
-
-    try {
-      await sendBookingNotification({
-        to: notifyTo,
-        name: data.name,
-        email: data.email,
-        topic: data.topic,
-        message: data.message,
-        slotStartsAt: slotLabel,
-      });
-    } catch (mailErr) {
-      console.error("[mail] failed to send booking notification", mailErr);
-    }
-
-    return NextResponse.json({ ok: true });
   } catch (err) {
-    if (err instanceof z.ZodError) {
-      return NextResponse.json({ error: "Données invalides" }, { status: 400 });
-    }
-    console.error(err);
-    return NextResponse.json({ error: "Server error" }, { status: 500 });
+    // The booking is saved and visible in the database: do not fail the visitor.
+    console.error("[mail] failed to send booking notification", err);
   }
+  return NextResponse.json({ ok: true, ...ticket });
+}
+
+const statusSchema = z.object({ id: z.number().int().positive(), status: z.enum(["pending", "confirmed"]) });
+
+export async function PATCH(request: Request) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  const parsed = statusSchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return fail("invalid", 400);
+  const db = await readyDb();
+  await db.update(bookings).set({ status: parsed.data.status }).where(eq(bookings.id, parsed.data.id));
+  return NextResponse.json({ ok: true });
 }

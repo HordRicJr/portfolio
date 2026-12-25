@@ -1,11 +1,21 @@
+import { createHash, timingSafeEqual } from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
 const COOKIE = "assoun_admin_session";
 
+/** The development fallbacks are public (they are in the repo), so production refuses them. */
+function requiredInProduction(name: "AUTH_SECRET" | "ADMIN_PASSWORD", fallback: string) {
+  const value = process.env[name];
+  if (value) return value;
+  if (process.env.NODE_ENV === "production") throw new Error(`${name} is not set`);
+  return fallback;
+}
+
 function getSecret() {
-  const secret = process.env.AUTH_SECRET || "dev-secret-change-in-production-32chars";
-  return new TextEncoder().encode(secret);
+  return new TextEncoder().encode(
+    requiredInProduction("AUTH_SECRET", "dev-secret-change-in-production-32chars")
+  );
 }
 
 export async function createAdminSession() {
@@ -43,6 +53,8 @@ export async function isAdminAuthenticated(): Promise<boolean> {
 }
 
 export function verifyAdminPassword(password: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD || "assoun-admin-change-me";
-  return password === expected;
+  const expected = requiredInProduction("ADMIN_PASSWORD", "assoun-admin-change-me");
+  // Hashing first gives both sides the same length, which timingSafeEqual needs.
+  const digest = (value: string) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(digest(password), digest(expected));
 }

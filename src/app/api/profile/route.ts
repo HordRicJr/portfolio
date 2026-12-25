@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { getDb } from "@/lib/db";
+import { readyDb } from "@/lib/db";
 import { profile } from "@/lib/db/schema";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { refreshSite } from "@/lib/revalidate";
 
 export async function GET() {
-  const db = getDb();
+  const db = await readyDb();
   const [row] = await db.select().from(profile).limit(1);
   return NextResponse.json(row ?? null);
 }
@@ -40,7 +41,7 @@ export async function PATCH(request: Request) {
   }
   try {
     const data = schema.parse(await request.json());
-    const db = getDb();
+    const db = await readyDb();
     const [existing] = await db.select().from(profile).limit(1);
     if (!existing) {
       return NextResponse.json({ error: "Profile missing, run seed" }, { status: 404 });
@@ -49,10 +50,11 @@ export async function PATCH(request: Request) {
       .update(profile)
       .set({ ...data, updatedAt: new Date().toISOString() })
       .where(eq(profile.id, existing.id));
+    refreshSite();
     return NextResponse.json({ ok: true });
   } catch (err) {
     if (err instanceof z.ZodError) {
-      return NextResponse.json({ error: err.flatten() }, { status: 400 });
+      return NextResponse.json({ error: z.flattenError(err) }, { status: 400 });
     }
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
