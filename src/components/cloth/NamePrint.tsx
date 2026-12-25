@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { printRow, type NameLetter } from "@/lib/nameLetters";
 import { ALPHABET, LetterArt } from "./alphabet";
-import { DYE } from "./motifs";
+import { DYE } from "./wax";
 
 const { ink, white, laterite, palm, sun, aqua, rose } = DYE;
 
@@ -16,6 +16,7 @@ const DYES = [
 ] as const;
 
 export const DYE_COUNT = DYES.length;
+export const groundOf = (dye: number) => DYES[dye % DYE_COUNT][0];
 
 /** Medallions touch in a brick pattern: each row sits in the hollows of the last. */
 const STEP = 114;

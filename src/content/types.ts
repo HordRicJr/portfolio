@@ -1,4 +1,4 @@
-import type { MotifName } from "@/components/cloth/motifs";
+import type { MotifName } from "@/components/cloth/wax";
 
 export type Text = { fr: string; en: string };
 

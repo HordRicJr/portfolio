@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["@napi-rs/canvas"],
+  // lib/pdfCover.ts loads pdf.js as it is, and pdf.js opens the rest by name.
+  outputFileTracingIncludes: {
+    "/api/files/cover": [
+      "./node_modules/pdfjs-dist/package.json",
+      "./node_modules/pdfjs-dist/legacy/build/{pdf,pdf.worker}.mjs",
+      "./node_modules/pdfjs-dist/{standard_fonts,cmaps,wasm,iccs}/**",
+    ],
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**.githubusercontent.com" },
@@ -30,6 +39,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/wax/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
+      },
       {
         source: "/:path*",
         headers: [

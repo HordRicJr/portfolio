@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { EVENTS, RETIRED_EVENT_SLUGS } from "../src/content/events";
 import { AWARDS, EDUCATION, EXPERIENCE, PERSON, SKILLS, VOLUNTEERING } from "../src/content/profile";
 import { PROJECTS } from "../src/content/projects";
 import { MOTIFS } from "../src/components/cloth/motifs";
+import { CELL, TILES } from "../src/components/cloth/wax";
+import { waxImages } from "../scripts/print-wax";
+import { pdfCover } from "../src/lib/pdfCover";
 import { linkSkills } from "../src/lib/skills";
 import en from "../src/messages/en.json";
 import fr from "../src/messages/fr.json";
@@ -81,4 +84,24 @@ test("a skill is linked only to projects that list it", () => {
   const project = (slug: string, technologies: string[]) => ({ slug, title: slug, motif: "seed" as const, technologies });
   const [{ items }] = linkSkills(groups, [project("a", ["fastapi"]), project("b", ["Java"])]);
   assert.deepEqual(items.map((s) => s.projects.map((p) => p.slug)), [["a"], []]);
+});
+
+test("the wax images match their drawings", () => {
+  const images = waxImages();
+  assert.deepEqual(readdirSync("public/wax").sort(), Object.keys(images).sort(), "run: npm run wax");
+  for (const [name, drawing] of Object.entries(images)) {
+    assert.equal(readFileSync(`public/wax/${name}`, "utf8"), drawing, `${name} is out of date, run: npm run wax`);
+  }
+});
+
+test("a wax image repeats at the size the page gives it", () => {
+  for (const [name, { pitch }] of Object.entries(TILES)) {
+    assert.match(readFileSync(`public/wax/${name}.svg`, "utf8"), new RegExp(`width="${pitch * 2}" height="${CELL}"`));
+  }
+});
+
+test("the first sheet of a PDF becomes a small picture", async () => {
+  const image = await pdfCover(new Uint8Array(readFileSync("public/cv/CV_ASSOUN_Rodrigue_FR.pdf")));
+  assert.equal(image.toString("latin1", 8, 12), "WEBP");
+  assert.ok(image.length > 5_000 && image.length < 200_000, `${image.length} bytes`);
 });

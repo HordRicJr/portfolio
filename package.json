@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "tsx --tsconfig tests/tsconfig.json --test \"tests/*.test.ts\"",
+    "wax": "tsx --tsconfig tests/tsconfig.json scripts/print-wax.tsx",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env.local src/lib/db/migrate.ts",
     "db:seed": "tsx src/lib/db/seed.ts",
@@ -16,6 +17,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
+    "@napi-rs/canvas": "^1.2.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.4.0",
     "@react-three/postprocessing": "^3.0.4",

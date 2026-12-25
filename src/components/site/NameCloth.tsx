@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { Medallion } from "@/components/cloth/Medallion";
-import { DYE } from "@/components/cloth/motifs";
-import { DYE_COUNT, firstDye, NamePrint, printSize } from "@/components/cloth/NamePrint";
+import { DYE } from "@/components/cloth/wax";
+import { DYE_COUNT, firstDye, groundOf, NamePrint, printSize } from "@/components/cloth/NamePrint";
 import { fileSlug, newCanvas, pngFile, saveFile, svgImage, wrapLines } from "@/lib/browserImage";
 import type { Dictionary } from "@/lib/i18n";
 import { nameWords } from "@/lib/nameLetters";
@@ -35,9 +35,7 @@ async function drawCloth(svg: SVGSVGElement, signature: string, alphabet: string
   return canvas;
 }
 
-/** Printed before the size of the window is known. */
-const DESKTOP = printSize(1440, 900);
-/** The least that fills the downloaded image. */
+/** What fills the downloaded image. */
 const IMAGE = printSize(WIDTH / 2, HEIGHT / 2);
 
 const noChange = () => () => {};
@@ -59,18 +57,29 @@ export function NameCloth({ copy, ownerName }: Props) {
     return () => clearTimeout(pause);
   }, [name]);
 
-  const [size, setSize] = useState(DESKTOP);
+  // The cloth is printed when the visitor comes near it, no larger than what shows.
+  const [size, setSize] = useState<{ columns: number; rows: number } | null>(null);
+  const [isPoster, setIsPoster] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new ResizeObserver(([{ contentRect }]) => {
+    const sizes = new ResizeObserver(([{ contentRect }]) => {
       const fit = printSize(contentRect.width, contentRect.height);
-      const columns = Math.max(fit.columns, IMAGE.columns);
-      const rows = Math.max(fit.rows, IMAGE.rows);
-      setSize((now) => (now.columns === columns && now.rows === rows ? now : { columns, rows }));
+      setSize((now) => (now?.columns === fit.columns && now.rows === fit.rows ? now : fit));
     });
-    observer.observe(stage.current!);
-    return () => observer.disconnect();
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        sizes.observe(stage.current!);
+      },
+      { rootMargin: "800px" },
+    );
+    near.observe(stage.current!);
+    return () => {
+      near.disconnect();
+      sizes.disconnect();
+    };
   }, []);
 
   const canShare = useSyncExternalStore(noChange, sharesImages, () => false);
@@ -90,31 +99,35 @@ export function NameCloth({ copy, ownerName }: Props) {
 
   const make = async (deliver: (file: File) => void | Promise<void>) => {
     // "Enter" can come before the pause: print the last letters first.
-    flushSync(() => setPrinted(name));
+    flushSync(() => {
+      setPrinted(name);
+      setIsPoster(true);
+    });
     const { shownName, signature, letters } = read(name);
-    const svg = section.current?.querySelector<SVGSVGElement>("svg.name-cloth__cloth");
-    if (!svg) return;
+    const svg = section.current?.querySelector<SVGSVGElement>(".name-cloth__cloth svg");
     setFailed(false);
     try {
       const alphabet = letters.map(({ char, motif }) => `${char} ${copy.alphabet[motif]}`);
-      const canvas = await drawCloth(svg, signature, alphabet);
+      const canvas = await drawCloth(svg!, signature, alphabet);
+      setIsPoster(false);
       await deliver(await pngFile(canvas, `wax-${fileSlug(shownName)}.png`));
     } catch (error) {
       // Closing the share sheet is not a failure.
       if (!(error instanceof DOMException && error.name === "AbortError")) setFailed(true);
+    } finally {
+      setIsPoster(false);
     }
   };
 
+  const dye = (firstDye(words) + turn) % DYE_COUNT;
+  const print = isPoster ? IMAGE : size;
+
   return (
     <section className="name-cloth" id="cloth" aria-labelledby="cloth-title" ref={section}>
-      <div className="name-cloth__stage" ref={stage}>
-        <NamePrint
-          words={words}
-          dye={(firstDye(words) + turn) % DYE_COUNT}
-          id="name-print"
-          {...size}
-          className="name-cloth__cloth"
-        />
+      <div className="name-cloth__stage" style={{ backgroundColor: groundOf(dye) }}>
+        <div className="name-cloth__cloth" ref={stage}>
+          {print ? <NamePrint words={words} dye={dye} id="name-print" {...print} /> : null}
+        </div>
         <div className="wrap">
           <div className="label name-cloth__label">
             <h2 id="cloth-title">{copy.title}</h2>
@@ -137,7 +150,7 @@ export function NameCloth({ copy, ownerName }: Props) {
               />
               <div className="name-cloth__alphabet">
                 <p id="cloth-alphabet">{copy.legend}</p>
-                <ul aria-labelledby="cloth-alphabet">
+                <ul tabIndex={0} aria-labelledby="cloth-alphabet">
                   {letters.map(({ char, motif }) => (
                     <li key={motif}>
                       <Medallion letter={motif} />

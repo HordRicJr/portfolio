@@ -1,9 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { BOOKING_TIMES, firstBookableDay, slotStart, type BookingError } from "@/lib/booking";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { BoardingPass, type Trip } from "./BoardingPass";
+import type { Trip } from "./BoardingPass";
+
+const loadPass = () => import("./BoardingPass").then((m) => m.BoardingPass);
+const BoardingPass = dynamic(loadPass, { ssr: false });
 
 type Props = { locale: Locale; copy: Dictionary["booking"]; email: string };
 
@@ -46,6 +50,7 @@ export function BookingForm({ locale, copy, email }: Props) {
     // The city is only printed on the boarding pass; it is not sent.
     const { city, ...form } = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
     setIsSending(true);
+    void loadPass().catch(() => {});
     setError(null);
     try {
       const res = await fetch("/api/bookings", {

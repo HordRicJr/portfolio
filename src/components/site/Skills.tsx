@@ -54,7 +54,7 @@ export function Skills({ locale, copy, groups }: Props) {
                         {active.projects.map((project) => (
                           <li key={project.slug}>
                             <Link href={localePath(locale, `/projects/${project.slug}`)}>
-                              <Cloth motif={project.motif} id={`s-${project.slug}`} size={52} className="proof__cloth" />
+                              <Cloth motif={project.motif} size={52} className="proof__cloth" />
                               {project.title}
                             </Link>
                           </li>

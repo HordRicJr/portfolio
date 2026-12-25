@@ -6,7 +6,7 @@ import { EVENTS, RETIRED_EVENT_SLUGS } from "@/content/events";
 import { PERSON } from "@/content/profile";
 import { PROJECTS, PROJECT_BY_SLUG } from "@/content/projects";
 import type { Domain, PartialDate, Text } from "@/content/types";
-import type { MotifName } from "@/components/cloth/motifs";
+import type { MotifName } from "@/components/cloth/wax";
 import { isImageFile } from "@/lib/certMedia";
 import { storedPath } from "@/lib/storedPath";
 
@@ -46,6 +46,8 @@ export type Proof = {
   meta: string;
   src: string;
   isImage: boolean;
+  /** Picture of the first sheet of a stored PDF. */
+  cover: string | null;
 };
 
 export type SiteData = {
@@ -189,6 +191,7 @@ export const loadSite = cache(async (): Promise<SiteData> => {
         meta: [c.issuer, c.year].filter(Boolean).join(", "),
         src: c.fileUrl,
         isImage: isImageFile({ url: storedPath(c.fileUrl) }),
+        cover: /^\/api\/files\?path=certs.+\.pdf$/i.test(c.fileUrl) ? c.fileUrl.replace("files?", "files/cover?") : null,
       })),
       moments: momentRows.map((m) => ({
         id: `moment-${m.id}`,
@@ -197,6 +200,7 @@ export const loadSite = cache(async (): Promise<SiteData> => {
         meta: m.location ?? "",
         src: m.imageUrl,
         isImage: true,
+        cover: null,
       })),
     };
   } catch (err) {

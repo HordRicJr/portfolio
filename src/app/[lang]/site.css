@@ -122,6 +122,11 @@ h4 {
   font-size: 0.9375rem;
 }
 
+/* A print repeated over the whole surface: see Cloth.tsx */
+.cloth {
+  display: block;
+}
+
 /* The paper label a wax merchant sticks on a folded cloth. */
 .label {
   background: #fff;
@@ -203,6 +208,11 @@ h4 {
   height: 0.6rem;
   background: var(--laterite);
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* Parts of a section that only a phone hides: see More.tsx */
+.more__button {
+  display: none;
 }
 
 /* Header */
@@ -340,9 +350,19 @@ h4 {
   line-height: 1.25;
 }
 
-.feast__letter svg {
+.feast__letter i {
   width: 3.25rem;
   height: 3.25rem;
+  background-size: 100% 100%;
+}
+
+.feast__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .feast__open {
@@ -532,15 +552,48 @@ body:has(.wish[open]) {
   pointer-events: none;
 }
 
-.wish__night {
+/* The sky covers the window. Each firework is its own small image, so that the
+   phone only has to enlarge it. */
+.night {
+  container-type: size;
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.night__sky {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 160cqh);
+  aspect-ratio: 1.6;
+  background: url("/wax/night.svg") 0 0 / 29% 20%;
+  transform: translate(-50%, -50%);
+}
+
+.night__burst {
+  position: absolute;
+  width: 12.5%;
+  aspect-ratio: 1;
+  margin: -6.25% 0 0 -6.25%;
+  background-size: 100% 100%;
 }
 
 .night__plane {
+  position: absolute;
+  top: 116%;
+  left: 50%;
+  width: 11.875%;
+  aspect-ratio: 1;
+  margin: -5.94% 0 0 -5.94%;
   opacity: 0;
+}
+
+.night__plane svg {
+  width: 100%;
+  max-width: none;
+  height: 1000%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -611,7 +664,7 @@ body:has(.wish[open]) {
     opacity: 1;
   }
   100% {
-    transform: translateY(-760px);
+    transform: translateY(-760%);
     opacity: 1;
   }
 }
@@ -631,22 +684,27 @@ body:has(.wish[open]) {
 
 @media (max-width: 760px) {
   .feast {
-    flex-direction: column;
+    justify-content: space-between;
     min-height: 0;
   }
 
   .feast__words {
-    gap: 0.4rem 1.1rem;
+    display: none;
   }
 
-  /* "Christmas" is the longest word: nine letters and eight gaps. */
-  .feast__letter svg {
-    width: min(2.6rem, (100vw - 2 * var(--gutter) - 2rem) / 9);
+  .feast__title {
+    position: static;
+    width: auto;
     height: auto;
+    clip-path: none;
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
   }
 
-  .feast ~ .hero {
-    min-height: 0;
+  .feast__open {
+    font-size: 1rem;
   }
 }
 
@@ -672,17 +730,60 @@ body:has(.wish[open]) {
 }
 
 .hero__cloth {
+  container-type: size;
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
+}
+
+/* One sheet of planes that covers the hero from its right edge. */
+.hero__sheet {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: max(100cqw, 160cqh, 52rem);
+  aspect-ratio: 1.6;
+  background: url("/wax/hero.svg") 0 0 / 100% 100%;
+  transform: translateY(-50%);
+}
+
+/* A plane in the air, and the print it leaves over the one of the sheet. */
+.hero__flight {
+  position: absolute;
+  display: none;
+  width: 7.375%;
+  aspect-ratio: 1;
+  margin: -3.6875% 0 0 -3.6875%;
+  pointer-events: none;
 }
 
 .hero__print {
+  overflow: visible;
+}
+
+.hero__print path {
   fill: #a32c14;
   stroke: #fff;
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
+}
+
+/* Hides the outline of the printed plane underneath. */
+.hero__print path:first-child {
+  stroke: var(--laterite);
+  stroke-width: 7;
+  stroke-dasharray: none;
+}
+
+.hero__plane {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__plane svg {
+  width: 100%;
+  max-width: none;
+  height: 1200%;
 }
 
 .hero__trail {
@@ -837,20 +938,35 @@ body:has(.wish[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__plane.is-first {
-    animation: take-off 3.2s 0.9s both;
+  .hero__flight {
+    display: block;
   }
 
-  .hero__plane.is-flying {
+  .hero__plane {
     animation: take-off 3.2s both;
   }
 
-  .hero__plane.is-first .hero__trail {
-    animation: trail 3.2s 0.9s both;
+  .hero__trail {
+    animation: trail 3.2s both;
   }
 
-  .hero__plane.is-flying .hero__trail {
-    animation: trail 3.2s both;
+  .is-first .hero__plane,
+  .is-first .hero__trail {
+    animation-delay: 0.9s;
+  }
+
+  .is-first--narrow {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .is-first--wide {
+      display: none;
+    }
+
+    .is-first--narrow {
+      display: block;
+    }
   }
 }
 
@@ -860,7 +976,7 @@ body:has(.wish[open]) {
     animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
   }
   70% {
-    transform: translateY(-1150px) scale(1.2);
+    transform: translateY(-1150%) scale(1.2);
     opacity: 1;
   }
   71% {
@@ -888,9 +1004,9 @@ body:has(.wish[open]) {
   }
 }
 
-/* Flight plan: a route along the header, or up the right edge on wide screens */
+/* Flight plan: a route along the header, or up the right edge on wide screens.
+   The plane only moves with "translate", which a phone does without a new layout. */
 .flight {
-  --flown: 0;
   position: fixed;
   z-index: 51;
   top: var(--header);
@@ -903,29 +1019,13 @@ body:has(.wish[open]) {
   display: none;
 }
 
-/* On small screens, only the name of the current section. */
-.flight li a[aria-current] {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: block;
-  padding: 0.9rem var(--gutter) 0.35rem 0.75rem;
-  background: #fff;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-/* The hero already says where the page starts. */
-.flight li:first-child a[aria-current] {
-  display: none;
-}
-
 body:has(.header[data-open="true"]) .flight {
   visibility: hidden;
 }
 
 .flight__route {
+  --flown: 0;
+  container-type: size;
   position: absolute;
   top: -1.5px;
   right: 1.25rem;
@@ -945,21 +1045,22 @@ body:has(.header[data-open="true"]) .flight {
 
 .flight__plane {
   position: absolute;
-  top: 50%;
-  left: calc(var(--flown) * 100%);
+  top: -0.65rem;
+  left: -0.75rem;
   width: 1.5rem;
   height: 1.5rem;
   max-width: none;
-  transform: translate(-50%, -50%) rotate(90deg);
+  translate: calc(var(--flown) * 100cqw);
+  rotate: 90deg;
 }
 
 .flight[data-descending] .flight__plane {
-  transform: translate(-50%, -50%) rotate(-90deg);
+  rotate: -90deg;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .flight__plane {
-    transition: transform 0.35s ease-out;
+    transition: rotate 0.35s ease-out;
   }
 }
 
@@ -992,10 +1093,7 @@ body:has(.header[data-open="true"]) .flight {
     padding-left: 0.3rem;
   }
 
-  .flight li a,
-  .flight li a[aria-current],
-  .flight li:first-child a[aria-current] {
-    position: static;
+  .flight li a {
     display: block;
     width: 1.5rem;
     padding: 0.25rem 0;
@@ -1034,16 +1132,16 @@ body:has(.header[data-open="true"]) .flight {
   }
 
   .flight__plane {
-    top: calc((1 - var(--flown)) * 100%);
-    left: 50%;
+    top: -1.05rem;
+    left: calc(1.5px - 1.05rem);
     width: 2.1rem;
     height: 2.1rem;
-    max-width: none;
-    transform: translate(-50%, -50%);
+    translate: 0 calc((1 - var(--flown)) * 100cqh);
+    rotate: 0deg;
   }
 
   .flight[data-descending] .flight__plane {
-    transform: translate(-50%, -50%) rotate(180deg);
+    rotate: 180deg;
   }
 }
 
@@ -1155,13 +1253,6 @@ body:has(.header[data-open="true"]) .flight {
   from {
     transform: scale(1.7) rotate(-14deg);
     opacity: 0;
-  }
-}
-
-@media (max-width: 760px) {
-  .name-cloth .wrap {
-    align-items: flex-end;
-    padding-block: 15rem 1.5rem;
   }
 }
 
@@ -1373,16 +1464,6 @@ body:has(.header[data-open="true"]) .flight {
 
 .proof__cloth {
   height: 5rem;
-}
-
-@media (max-width: 760px) {
-  .skills__group {
-    grid-template-columns: 1fr;
-  }
-
-  .proof a {
-    width: 9.75rem;
-  }
 }
 
 /* Journey */
@@ -1638,6 +1719,7 @@ body:has(.header[data-open="true"]) .flight {
 /* Photos and certificates */
 .proofs {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4rem;
 }
 
@@ -1738,6 +1820,10 @@ body:has(.header[data-open="true"]) .flight {
 .viewer__stage {
   position: relative;
   flex: 1;
+  background: #f4eeea center / contain no-repeat;
+}
+
+.viewer__stage .pdf:has(canvas) {
   background: #f4eeea;
 }
 
@@ -2061,6 +2147,473 @@ body:has(.header[data-open="true"]) .flight {
 .footer .selvedge {
   background: var(--laterite);
   color: #fff;
+}
+
+/* Phones: one thing at a time. Same content, less of it at once. */
+@media (max-width: 760px) {
+  :root {
+    --header: 4rem;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.625rem;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+  }
+
+  .section {
+    padding-top: 3.5rem;
+  }
+
+  .section__head {
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section__head p,
+  .lead {
+    font-size: 1rem;
+  }
+
+  .more:not([data-open]) .more__rest {
+    display: none;
+  }
+
+  .more__button {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--palm);
+    color: var(--palm);
+    font-weight: 700;
+  }
+
+  .header__name {
+    font-size: 1rem;
+  }
+
+  /* The name comes on white, under a strip of cloth. */
+  .hero,
+  .feast ~ .hero {
+    min-height: 0;
+    background: #fff;
+  }
+
+  .hero__cloth {
+    bottom: auto;
+    height: 10.5rem;
+  }
+
+  .hero__inner {
+    padding: 0;
+  }
+
+  .hero__side {
+    height: 10.5rem;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-inline: var(--gutter);
+    pointer-events: none;
+  }
+
+  .hero__photo {
+    width: 8.5rem;
+    margin-bottom: -1.5rem;
+  }
+
+  .hero__yours {
+    display: none;
+  }
+
+  .hero__label {
+    padding: 1.75rem var(--gutter) 2rem;
+  }
+
+  .hero__role {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .hero__bio {
+    margin-block: 0.5rem 1.25rem;
+  }
+
+  .hero .button {
+    flex: 1 1 9rem;
+    min-height: 3rem;
+    padding-inline: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .hero .actions {
+    gap: 0.75rem;
+  }
+
+  /* Without this, text for screen readers would stick out of a sliding row and widen the page. */
+  .filters,
+  .name-cloth__alphabet ul,
+  .proof ul,
+  .proofs__list {
+    position: relative;
+  }
+
+  /* One row that slides, instead of two. */
+  .filters {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters button {
+    flex: none;
+  }
+
+  .filters__count {
+    display: none;
+  }
+
+  .pagne {
+    height: 15rem;
+  }
+
+  .pagne__label {
+    gap: 0.2rem;
+    margin: 0 3rem 0.75rem 0;
+    padding: 0.8rem 1rem 0.9rem;
+    line-height: 1.4;
+  }
+
+  .pagne__label strong {
+    font-size: 1.625rem;
+  }
+
+  .fold,
+  .fold:hover,
+  .fold:focus-visible {
+    min-height: 5.5rem;
+  }
+
+  .fold__label {
+    padding: 0.6rem 1rem 0.7rem 0;
+    line-height: 1.4;
+  }
+
+  .fold__label strong {
+    font-size: 1.1875rem;
+  }
+
+  /* The cloth above, the label on white below. */
+  .name-cloth {
+    margin-top: 3.5rem;
+  }
+
+  .name-cloth__cloth {
+    bottom: auto;
+    height: 14rem;
+  }
+
+  .name-cloth__stage {
+    padding-top: 14rem;
+  }
+
+  .name-cloth .wrap {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .name-cloth__label,
+  .name-cloth form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .name-cloth__label {
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1.5rem var(--gutter);
+  }
+
+  .name-cloth input {
+    min-height: 3.25rem;
+    font-size: 1.25rem;
+  }
+
+  .name-cloth__alphabet ul {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+  }
+
+  .name-cloth__alphabet li {
+    flex: none;
+    min-width: 3.75rem;
+  }
+
+  .name-cloth .button {
+    flex: 1 1 auto;
+    min-height: 3rem;
+    padding-inline: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .name-cloth .actions {
+    gap: 0.5rem;
+  }
+
+  .skills__group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+    padding-block: 1.1rem;
+  }
+
+  .skills__group h3,
+  .events h3 {
+    font-size: 1.125rem;
+  }
+
+  .skills__list {
+    gap: 0.1rem 1.1rem;
+    font-size: 1rem;
+  }
+
+  .skills__list button {
+    border-bottom-width: 2px;
+  }
+
+  .proof {
+    margin-top: 0.9rem;
+  }
+
+  .proof ul {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+  }
+
+  .proof a {
+    width: 7.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .proof__cloth {
+    height: 3.5rem;
+  }
+
+  .climb__top {
+    gap: 0.5rem;
+    min-height: 7rem;
+  }
+
+  .climb__now strong {
+    font-size: 1.25rem;
+  }
+
+  .climb__plot {
+    padding: 2rem 1rem 2.25rem 1.25rem;
+  }
+
+  .climb__range {
+    left: 1.25rem;
+    width: calc(100% - 2.25rem);
+  }
+
+  .climb__area {
+    height: 15rem;
+  }
+
+  .climb__plane {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .viewer__bar p,
+  .viewer__bar .link {
+    flex-basis: 100%;
+  }
+
+  .viewer__bar .button {
+    flex: 1;
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+  }
+
+  .journey {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .journey h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  .journey__main > h3:not(:first-child),
+  .journey__side > h3:not(:first-child) {
+    margin-top: 2.5rem;
+  }
+
+  .job {
+    margin: 0;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .job .meta {
+    margin-block: 0.1rem 0;
+  }
+
+  .job .bullets {
+    margin-top: 0.75rem;
+  }
+
+  .job .more__button {
+    width: auto;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .awards li {
+    padding-block: 0.7rem;
+    line-height: 1.45;
+  }
+
+  .events li {
+    padding-block: 1.1rem;
+    line-height: 1.45;
+  }
+
+  .events__next {
+    padding: 1rem;
+  }
+
+  /* Pictures slide sideways; the next one shows at the edge. */
+  .proofs {
+    gap: 2.5rem;
+  }
+
+  .proofs h2 {
+    margin-bottom: 1rem;
+  }
+
+  .proofs__list {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+  }
+
+  .proofs__list li {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
+  .proofs__list li:only-child {
+    flex-basis: 100%;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .contact .lead {
+    margin-block: 0.6rem 1.25rem;
+  }
+
+  .contact__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.25rem;
+  }
+
+  .contact__links > div:first-child,
+  .contact__links > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .contact__links > div {
+    padding-block: 0.7rem;
+  }
+
+  .booking {
+    padding: 1.1rem;
+    border-width: 0.4rem;
+  }
+
+  .booking,
+  .booking__fields,
+  .booking__row {
+    gap: 0.9rem;
+  }
+
+  .booking__fields > .meta {
+    margin-top: -0.5rem;
+  }
+
+  .booking .button {
+    justify-self: stretch;
+  }
+
+  .project-head .wrap {
+    min-height: 22rem;
+  }
+
+  .project-head p {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .project {
+    gap: 2rem;
+    padding-block: 1.5rem 3rem;
+  }
+
+  .project h2 {
+    font-size: 1.625rem;
+  }
+
+  .project .bullets {
+    font-size: 1rem;
+  }
+
+  .project__back {
+    margin-top: 1.5rem;
+  }
+
+  .facts > div {
+    padding-block: 0.75rem;
+  }
+
+  .project-next .fold {
+    min-height: 8rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

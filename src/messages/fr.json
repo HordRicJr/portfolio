@@ -62,6 +62,8 @@
     }
   },
   "projects": {
+    "others": "Voir les {n} autres projets",
+    "less": "Réduire",
     "title": "Chaque projet a son pagne",
     "intro": "À Lomé, un pagne porte un nom et raconte quelque chose. J’ai dessiné un motif pour chaque projet, d’après ce qu’il fait.",
     "filterLabel": "Filtrer les projets",
@@ -91,6 +93,9 @@
     "languagesText": "Français courant, anglais intermédiaire"
   },
   "journey": {
+    "duties": "Voir les missions",
+    "otherAwards": "Voir les {n} autres distinctions",
+    "less": "Réduire",
     "title": "La montée",
     "intro": "Projets lancés, événements et distinctions, additionnés depuis 2020. Parcourez la courbe pour voir chaque étape.",
     "chartLabel": "Courbe cumulée des projets, événements et distinctions depuis 2020",

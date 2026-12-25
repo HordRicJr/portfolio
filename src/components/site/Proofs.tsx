@@ -8,6 +8,13 @@ import type { Proof } from "@/lib/site";
 
 type Props = { locale: Locale; copy: Dictionary["proofs"]; moments: Proof[]; certifications: Proof[] };
 
+/** The first sheet of a PDF. If the server could not draw it, the browser does. */
+function Cover({ proof: { src, cover } }: { proof: Proof }) {
+  const [failed, setFailed] = useState(!cover);
+  if (failed || !cover) return <PdfPages src={src} firstOnly />;
+  return <Image src={cover} alt="" fill unoptimized onError={() => setFailed(true)} />;
+}
+
 /** Photos and certificates. Images and PDFs are shown as tiles and open in a viewer. */
 export function Proofs({ locale, copy, moments, certifications }: Props) {
   const proofs = [...moments, ...certifications];
@@ -34,9 +41,9 @@ export function Proofs({ locale, copy, moments, certifications }: Props) {
               <button type="button" onClick={() => setOpenId(item.id)}>
                 <span className="proofs__frame">
                   {item.isImage ? (
-                    <Image src={item.src} alt="" fill sizes="(max-width: 760px) 90vw, 400px" />
+                    <Image src={item.src} alt="" fill sizes="(max-width: 760px) 80vw, 400px" />
                   ) : (
-                    <PdfPages key={item.src} src={item.src} firstOnly />
+                    <Cover key={item.src} proof={item} />
                   )}
                 </span>
                 <span className="sr-only">{copy.open} </span>
@@ -68,7 +75,11 @@ export function Proofs({ locale, copy, moments, certifications }: Props) {
       >
         {current ? (
           <>
-            <div className="viewer__stage">
+            <div
+              className="viewer__stage"
+              // The picture of the first sheet holds the place while the PDF opens.
+              style={current.cover ? { backgroundImage: `url("${current.cover}")` } : undefined}
+            >
               {current.isImage ? (
                 <Image key={current.id} src={current.src} alt={current.title[locale]} fill sizes="100vw" />
               ) : (

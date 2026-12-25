@@ -1,70 +1,60 @@
 "use client";
 
-import type { AnimationEvent, PointerEvent } from "react";
-import { DYE, PLANE_PATH, WaxPlane } from "@/components/cloth/motifs";
+import { useRef, useState, type AnimationEvent, type PointerEvent } from "react";
+import { PLANES, SHEET } from "@/components/cloth/heroPlanes";
+import { PLANE_PATH, WaxPlane } from "@/components/cloth/wax";
 
-const WIDTH = 1600;
-const HEIGHT = 1000;
-const STEP_X = 150;
-const STEP_Y = 200;
+/** The ones that take off when the page opens: one clear of the text on each layout. */
+const FIRST = { "7-4": "is-first is-first--wide", "7-2": "is-first is-first--narrow" };
 
-const PLANES = Array.from({ length: Math.ceil(WIDTH / STEP_X) + 1 }, (_, col) =>
-  Array.from({ length: Math.ceil(HEIGHT / STEP_Y) + 1 }, (_, row) => ({
-    id: `${col}-${row}`,
-    x: col * STEP_X + 50,
-    y: row * STEP_Y + (col % 2 ? STEP_Y / 2 : 0),
-  }))
-)
-  .flat()
-  // Lower planes are painted last, so a departing one passes over the others.
-  .sort((a, b) => a.y - b.y);
+type Flying = Record<string, string>;
 
-/** The one that takes off when the page opens. */
-const FIRST = "7-4";
-
-const takeOff = (event: PointerEvent<SVGGElement>) => event.currentTarget.classList.add("is-flying");
-const land = (event: AnimationEvent<SVGGElement>) =>
-  event.currentTarget.classList.remove("is-flying", "is-first");
-
-/** Laterite wax printed with planes. A plane that is touched takes off, and its print stays. */
+/**
+ * Laterite wax printed with planes, as one image. A plane that is touched takes off
+ * and its print stays: only the planes in the air exist as elements of the page.
+ */
 export function HeroCloth() {
+  const sheet = useRef<HTMLDivElement>(null);
+  const under = useRef<string | undefined>(undefined);
+  const [flying, setFlying] = useState<Flying>(FIRST);
+
+  const takeOff = (event: PointerEvent) => {
+    const box = sheet.current!.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * SHEET.width;
+    const y = ((event.clientY - box.top) / box.height) * SHEET.height;
+    const id = PLANES.find((plane) => Math.hypot(plane.x - x, plane.y - y) < 50 * SHEET.scale)?.id;
+    if (id && id !== under.current) setFlying((now) => (now[id] ? now : { ...now, [id]: "" }));
+    under.current = id;
+  };
+
+  const land = (id: string) => (event: AnimationEvent) => {
+    if (event.animationName !== "take-off") return;
+    setFlying((now) => Object.fromEntries(Object.entries(now).filter(([key]) => key !== id)));
+  };
+
   return (
-    <svg
-      className="hero__cloth"
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      preserveAspectRatio="xMaxYMid slice"
-      aria-hidden
-      focusable="false"
-    >
-      <defs>
-        <g id="hero-plane">
-          <WaxPlane />
-        </g>
-        <path id="hero-print" d={PLANE_PATH} />
-        <g id="hero-seed">
-          {Array.from({ length: 8 }, (_, i) => (
-            <circle key={i} r={3.4} cy={-15} transform={`rotate(${i * 45})`} fill={DYE.white} />
-          ))}
-          <circle r={7} fill={DYE.sun} />
-        </g>
-      </defs>
-      <rect width={WIDTH} height={HEIGHT} fill={DYE.laterite} />
-      {PLANES.map(({ id, x, y }) => (
-        <use key={id} href="#hero-seed" x={x} y={y + STEP_Y / 2} />
-      ))}
-      {PLANES.map(({ id, x, y }) => (
-        <g key={id} transform={`translate(${x} ${y}) scale(1.18)`}>
-          <use href="#hero-print" className="hero__print" />
-          <g
-            className={id === FIRST ? "hero__plane is-first" : "hero__plane"}
-            onPointerEnter={takeOff}
-            onAnimationEnd={land}
+    <div className="hero__cloth" aria-hidden onPointerMove={takeOff} onPointerDown={takeOff}>
+      <div className="hero__sheet" ref={sheet}>
+        {PLANES.filter(({ id }) => id in flying).map(({ id, x, y }) => (
+          <span
+            key={id}
+            className={`hero__flight ${flying[id]}`}
+            style={{ left: `${(x / SHEET.width) * 100}%`, top: `${(y / SHEET.height) * 100}%` }}
+            onAnimationEnd={land(id)}
           >
-            <path className="hero__trail" d="M-19 26V1100M19 26V1100" />
-            <use href="#hero-plane" />
-          </g>
-        </g>
-      ))}
-    </svg>
+            <svg className="hero__print" viewBox="-50 -50 100 100" focusable="false">
+              <path d={PLANE_PATH} />
+              <path d={PLANE_PATH} />
+            </svg>
+            <span className="hero__plane">
+              <svg viewBox="-50 -50 100 1200" focusable="false">
+                <path className="hero__trail" d="M-19 26V1100M19 26V1100" />
+                <WaxPlane />
+              </svg>
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }

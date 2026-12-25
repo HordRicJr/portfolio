@@ -62,6 +62,8 @@
     }
   },
   "projects": {
+    "others": "See the other {n} projects",
+    "less": "Show less",
     "title": "Every project has its cloth",
     "intro": "In Lomé, a wax cloth has a name and tells a story. I drew a pattern for each project, based on what it does.",
     "filterLabel": "Filter projects",
@@ -91,6 +93,9 @@
     "languagesText": "Fluent French, intermediate English"
   },
   "journey": {
+    "duties": "See what I do there",
+    "otherAwards": "See the other {n} awards",
+    "less": "Show less",
     "title": "The climb",
     "intro": "Projects started, events and awards, added up since 2020. Move along the curve to see each step.",
     "chartLabel": "Running total of projects, events and awards since 2020",

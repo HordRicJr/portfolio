@@ -2,7 +2,7 @@ import { formatPeriod, isUpcoming } from "@/lib/dates";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import type { SiteEvent } from "@/lib/site";
 
-const SHOWN = 6;
+const SHOWN = 4;
 
 type Props = { locale: Locale; copy: Dictionary["events"]; events: SiteEvent[]; today: string };
 

@@ -21,7 +21,7 @@ Si `.env.local` contient `TURSO_DATABASE_URL`, le site local lit et écrit dans 
 | Événements | `src/content/events.ts` |
 | Expérience, formation, distinctions, engagement, compétences | `src/content/profile.ts` |
 | Textes de l'interface | `src/messages/fr.json` et `en.json` |
-| Motifs des pagnes | `src/components/cloth/motifs.tsx` |
+| Motifs des pagnes | `src/components/cloth/motifs.tsx`, puis `npm run wax` |
 | Couleurs et mise en page | `src/app/[lang]/site.css` |
 | CV (PDF) | `public/cv/`, ou `/admin` |
 | Photos et certificats | `/admin` |
@@ -46,6 +46,12 @@ La synchronisation compare par `slug` et remplace les textes modifiés depuis `/
 L'administration (`src/components/admin`) ajoute, modifie, masque et supprime les certificats, photos, projets et événements, change les textes et les CV, et gère les rendez-vous : confirmer, annuler, fermer des jours ou des heures. Chaque liste est décrite dans `collections.ts` ; `Collection.tsx` et `Editor.tsx` en tirent la page et le formulaire. Un champ anglais laissé vide reprend le français. Les photos sont réduites dans le navigateur avant l'envoi, car Vercel refuse les requêtes de plus de 4,5 Mo. Les certificats en PDF sont dessinés dans la page par pdf.js (`src/components/PdfPages.tsx`), chargé seulement quand un PDF approche de l'écran. Un bandeau jaune signale une base locale. Sans `BLOB_READ_WRITE_TOKEN`, les fichiers vont dans `public/uploads`.
 
 Les pages publiques sont mises en cache 5 minutes et rafraîchies après chaque modification dans l'admin.
+
+## Les images des pagnes
+
+Les motifs sont dessinés dans le code, mais le visiteur reçoit des images légères, dans `public/wax`. Après un changement dans `src/components/cloth`, lancer `npm run wax` pour les refaire : `npm test` échoue si elles ne sont plus à jour.
+
+La vignette d'un certificat PDF est dessinée une fois par le serveur (`/api/files/cover`), puis gardée en cache. Si le serveur n'y arrive pas, le navigateur la dessine.
 
 ## Le vol et le pagne à votre nom
 

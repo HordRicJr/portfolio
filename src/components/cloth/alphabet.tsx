@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DYE, WaxPlane } from "./motifs";
+import { DYE, WaxPlane } from "./wax";
 
 const { ink, white, laterite, palm, sun, aqua, rose } = DYE;
 

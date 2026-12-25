@@ -7,8 +7,9 @@ import { LOCALES, getDictionary, isLocale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/siteUrl";
 import "./site.css";
 
-const display = Ojuju({ subsets: ["latin", "latin-ext"], variable: "--font-display" });
-const sans = Radio_Canada({ subsets: ["latin", "latin-ext"], variable: "--font-sans" });
+// Only these letters are preloaded. The rarer ones, like the "ɔ" of Cɔna, come on demand.
+const display = Ojuju({ subsets: ["latin"], variable: "--font-display" });
+const sans = Radio_Canada({ subsets: ["latin"], variable: "--font-sans" });
 /** Drawn for the cockpit screens of Airbus. Only the boarding pass uses it, so it loads on demand. */
 const print = B612_Mono({ subsets: ["latin"], weight: "700", variable: "--font-print", preload: false });
 

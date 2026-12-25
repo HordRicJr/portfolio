@@ -1,28 +1,14 @@
 import type { ReactNode } from "react";
+import { DYE, WaxPlane, type MotifName } from "./wax";
 
 /**
- * Wax-print motifs. Each project gets one, drawn from what the project does.
- * Every motif is drawn around (0,0) inside a square cell of CELL units and is
- * repeated in half-drop, the way wax cloth is printed.
+ * Wax-print motifs. Each project gets one, drawn from what the project does, and
+ * repeated in half-drop, the way wax cloth is printed. These drawings never reach
+ * the browser: scripts/print-wax.tsx turns them into images, listed in TILES.
  */
-export const CELL = 120;
-
-export const DYE = {
-  ink: "#1f1410",
-  white: "#ffffff",
-  laterite: "#c0371b",
-  palm: "#0b6b4b",
-  sun: "#f3b52b",
-  aqua: "#93d3c9",
-  rose: "#e8718a",
-} as const;
-
-const { ink, white, laterite, palm, sun, aqua, rose } = DYE;
+const { ink, white, laterite, palm, sun, aqua } = DYE;
 
 export type Motif = {
-  ground: string;
-  /** Distance between two columns; tighter than CELL so figures interlock. */
-  pitch?: number;
   /** Drawn once per cell, centred on (0,0). */
   figure: ReactNode;
   /** Optional filler drawn in the gaps between three figures. */
@@ -40,33 +26,6 @@ function ring(n: number, radius: number, render: (i: number) => ReactNode, offse
 const dots = (n: number, radius: number, r: number, fill: string, offset = 0) =>
   ring(n, radius, () => <circle r={r} fill={fill} />, offset);
 
-/** Top view of an airliner, nose up, in a 100-unit box. */
-export const PLANE_PATH =
-  "M0-46C5-46 7-37 7-27V-12L45 13V23L7 12 5 31 17 40V47L0 42-17 47V40L-5 31-7 12-45 23V13L-7-12V-27C-7-37-5-46 0-46Z";
-
-export function WaxPlane({
-  body = white,
-  line = ink,
-  accent = sun,
-}: {
-  body?: string;
-  line?: string;
-  accent?: string;
-}) {
-  return (
-    <>
-      <path d={PLANE_PATH} fill={body} stroke={line} strokeWidth={5} strokeLinejoin="round" />
-      <path
-        d="M0-33V33M13-3 13 9M21 2V12M29 7V15M37 12V18M-13-3V9M-21 2V12M-29 7V15M-37 12V18"
-        stroke={accent}
-        strokeWidth={3.4}
-        strokeLinecap="round"
-        fill="none"
-      />
-    </>
-  );
-}
-
 const Star = ({ fill = white, r = 9 }: { fill?: string; r?: number }) => (
   <path
     d={`M0 ${-r}L${r * 0.3} ${-r * 0.3} ${r} 0 ${r * 0.3} ${r * 0.3} 0 ${r} ${-r * 0.3} ${r * 0.3} ${-r} 0 ${-r * 0.3} ${-r * 0.3}Z`}
@@ -81,10 +40,9 @@ const Rosette = ({ a = white, b = ink }: { a?: string; b?: string }) => (
   </>
 );
 
-export const MOTIFS = {
+export const MOTIFS: Record<MotifName, Motif> = {
   /** GuardianAI: the watching eye, a rotor for an iris. */
   eye: {
-    ground: laterite,
     figure: (
       <>
         {ring(18, 41, () => (
@@ -103,8 +61,6 @@ export const MOTIFS = {
   },
   /** AgroShield: a leaf held inside a shield. */
   shield: {
-    ground: palm,
-    pitch: 98,
     figure: (
       <>
         <path d="M0-54C16-44 32-42 46-42 48-2 34 34 0 54-34 34-48-2-46-42-32-42-16-44 0-54Z" fill={ink} />
@@ -118,7 +74,6 @@ export const MOTIFS = {
   },
   /** Akomagni: spirals, one thread wound into many workflows. */
   spiral: {
-    ground: aqua,
     figure: (
       <>
         <circle r={50} fill={ink} />
@@ -135,7 +90,6 @@ export const MOTIFS = {
   },
   /** Cɔna: cowries, the first money of the coast. */
   cowrie: {
-    ground: rose,
     figure: (
       <>
         {[-26, 26].map((x, i) => (
@@ -153,7 +107,6 @@ export const MOTIFS = {
   },
   /** AkomagniAutomate: three agents turning around one task. */
   trefoil: {
-    ground: sun,
     figure: (
       <>
         {ring(3, 25, (i) => (
@@ -171,7 +124,6 @@ export const MOTIFS = {
   },
   /** OjuSmart: "ojú", the eye, seen through stacked lenses. */
   lens: {
-    ground: ink,
     figure: (
       <>
         {[54, 43, 32, 21].map((s, i) => (
@@ -186,7 +138,6 @@ export const MOTIFS = {
   },
   /** Ubuntu Aire Lab: aircraft parked nose-in around a stand. */
   apron: {
-    ground: aqua,
     figure: (
       <>
         <circle r={52} fill={white} />
@@ -204,7 +155,6 @@ export const MOTIFS = {
   },
   /** Scholarway: one path that keeps forking. */
   fork: {
-    ground: palm,
     figure: (
       <>
         <path d="M0 50V16M0 16C0-4-30-2-30-26M0 16C0-4 30-2 30-26M-30-20C-30-34-46-34-46-46M-30-20C-30-34-15-34-15-46M30-20C30-34 46-34 46-46M30-20C30-34 15-34 15-46" stroke={ink} strokeWidth={13} fill="none" strokeLinecap="round" />
@@ -216,7 +166,6 @@ export const MOTIFS = {
   },
   /** HordVoice: the gramophone record, a classic of West African wax. */
   record: {
-    ground: sun,
     figure: (
       <>
         <circle r={54} fill={ink} />
@@ -229,8 +178,6 @@ export const MOTIFS = {
   },
   /** Kifabank: linked rings, separate services holding together. */
   chain: {
-    ground: palm,
-    pitch: 108,
     figure: (
       <>
         {[[-22, -22], [22, -22], [22, 22], [-22, 22]].map(([x, y]) => (
@@ -247,8 +194,6 @@ export const MOTIFS = {
   },
   /** SCAI Tutor: open books, after the "ABC" school cloths. */
   book: {
-    ground: laterite,
-    pitch: 112,
     figure: (
       <>
         <path d="M0-26C-16-40-38-40-54-32V28C-38 20-16 20 0 34 16 20 38 20 54 28V-32C38-40 16-40 0-26Z" fill={ink} />
@@ -260,8 +205,6 @@ export const MOTIFS = {
   },
   /** SCAI API: drawers of a school cabinet. */
   drawers: {
-    ground: white,
-    pitch: 110,
     figure: (
       <>
         {[-38, 0, 38].map((y, i) => (
@@ -276,7 +219,6 @@ export const MOTIFS = {
   },
   /** Idile: "ìdílé", the household; huts gathered around a court. */
   household: {
-    ground: laterite,
     figure: (
       <>
         <circle r={24} fill={ink} />
@@ -296,8 +238,6 @@ export const MOTIFS = {
   },
   /** IJEAF: basket weave, the market of makers. */
   basket: {
-    ground: ink,
-    pitch: CELL,
     figure: (
       <>
         {[[-30, -30, 0], [30, -30, 90], [30, 30, 0], [-30, 30, 90]].map(([x, y, r]) => (
@@ -310,7 +250,6 @@ export const MOTIFS = {
   },
   /** HordMaps: pins dropped on contour lines. */
   pin: {
-    ground: aqua,
     figure: (
       <>
         {[54, 44, 34].map((r) => <circle key={r} r={r} fill="none" stroke={white} strokeWidth={4} />)}
@@ -324,7 +263,6 @@ export const MOTIFS = {
   },
   /** Any project added later from the admin. */
   seed: {
-    ground: sun,
     figure: (
       <>
         {ring(8, 30, (i) => <ellipse rx={9} ry={20} fill={i % 2 ? palm : laterite} stroke={ink} strokeWidth={4} />)}
@@ -334,6 +272,4 @@ export const MOTIFS = {
     ),
     filler: <Rosette a={ink} b={laterite} />,
   },
-} satisfies Record<string, Motif>;
-
-export type MotifName = keyof typeof MOTIFS;
+};

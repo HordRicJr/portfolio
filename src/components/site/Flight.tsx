@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { WaxPlane } from "@/components/cloth/motifs";
+import { WaxPlane } from "@/components/cloth/wax";
 import { flightPosition } from "@/lib/flight";
 
 export type Stop = { id: string; label: string };
@@ -37,30 +37,39 @@ function forgetPassedAnchor() {
  */
 export function Flight({ label, stops }: { label: string; stops: Stop[] }) {
   const nav = useRef<HTMLElement>(null);
+  const route = useRef<HTMLSpanElement>(null);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
     let frame = 0;
     let settled: ReturnType<typeof setTimeout> | undefined;
     let last = window.scrollY;
+    let page = { start: 0, max: 1, height: 0, tops: [] as number[] };
+
+    // Reading sizes makes the browser lay out the page: only when they may have changed.
+    const measure = () => {
+      const { scrollHeight } = document.documentElement;
+      page = {
+        start: (document.querySelector(".header")?.clientHeight ?? 0) + 24,
+        max: Math.max(1, scrollHeight - window.innerHeight),
+        height: scrollHeight,
+        tops: stops.map(({ id }) => {
+          const rect = document.getElementById(id)?.getBoundingClientRect();
+          return rect ? rect.top + window.scrollY : 0;
+        }),
+      };
+    };
 
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      const root = document.documentElement;
-      const header = document.querySelector(".header")?.clientHeight ?? 0;
-      const max = Math.max(1, root.scrollHeight - window.innerHeight);
-      const tops = stops.map(({ id }) => {
-        const rect = document.getElementById(id)?.getBoundingClientRect();
-        return rect ? rect.top + y : 0;
-      });
+      const { start, max, height, tops } = page;
       // The reading line slides from the header to the bottom of the window,
       // so the plane leaves at the very top and arrives at the very end.
-      const start = header + 24;
       const line = y + start + (y / max) * (window.innerHeight - start);
-      const position = flightPosition(tops, line, root.scrollHeight);
+      const position = flightPosition(tops, line, height);
 
-      nav.current?.style.setProperty("--flown", y <= 0 ? "0" : position.progress.toFixed(4));
+      route.current?.style.setProperty("--flown", y <= 0 ? "0" : position.progress.toFixed(4));
       if (Math.abs(y - last) > 2) nav.current?.toggleAttribute("data-descending", y < last);
       last = y;
       setCurrent(position.current);
@@ -75,9 +84,12 @@ export function Flight({ label, stops }: { label: string; stops: Stop[] }) {
       settled = setTimeout(forgetPassedAnchor, 150);
     };
 
-    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const observer = new ResizeObserver(schedule);
+    // Also runs once at the start.
+    const observer = new ResizeObserver(() => {
+      measure();
+      schedule();
+    });
     observer.observe(document.body);
     return () => {
       cancelAnimationFrame(frame);
@@ -98,7 +110,7 @@ export function Flight({ label, stops }: { label: string; stops: Stop[] }) {
           </li>
         ))}
       </ol>
-      <span className="flight__route" aria-hidden>
+      <span className="flight__route" aria-hidden ref={route}>
         <span className="flight__trail" />
         <svg className="flight__plane" viewBox="-52 -52 104 104" focusable="false">
           <WaxPlane />

@@ -1,5 +1,5 @@
 import { ALPHABET, LetterArt } from "./alphabet";
-import { DYE } from "./motifs";
+import { DYE } from "./wax";
 
 /** One letter of the wax alphabet, on its own. */
 export function Medallion({ letter }: { letter: number }) {

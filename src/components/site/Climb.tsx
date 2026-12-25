@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { PLANE_PATH } from "@/components/cloth/motifs";
+import { PLANE_PATH } from "@/components/cloth/wax";
 import type { Step } from "@/lib/climb";
 import { formatPartialDate } from "@/lib/dates";
 import type { Dictionary, Locale } from "@/lib/i18n";

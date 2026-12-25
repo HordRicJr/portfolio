@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article id="content" tabIndex={-1}>
       <header className="project-head">
-        <Cloth motif={project.motif} id="head" size={168} className="project-head__cloth" />
+        <Cloth motif={project.motif} size={168} className="project-head__cloth" />
         <div className="wrap">
           <div className="label project-head__label">
             <h1>{project.title}</h1>

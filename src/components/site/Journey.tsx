@@ -3,6 +3,10 @@ import { formatPartialDate, formatPeriod } from "@/lib/dates";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import type { Step } from "@/lib/climb";
 import { Climb } from "./Climb";
+import { More } from "./More";
+
+/** Awards that a phone shows before "see the others". */
+const AWARDS_FIRST = 4;
 
 type Props = { locale: Locale; copy: Dictionary["journey"]; steps: Step[] };
 
@@ -29,11 +33,13 @@ export function Journey({ locale, copy, steps }: Props) {
               <p className="meta">
                 {job.org}, {since(job.start, locale)}
               </p>
-              <ul className="bullets">
-                {job.points[locale].map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              <More label={copy.duties} less={copy.less} about={job.role[locale]}>
+                <ul className="bullets more__rest">
+                  {job.points[locale].map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </More>
             </article>
           ))}
           <h3>{copy.education}</h3>
@@ -55,15 +61,17 @@ export function Journey({ locale, copy, steps }: Props) {
         </div>
         <div className="journey__side">
           <h3>{copy.awards}</h3>
-          <ul className="awards">
-            {AWARDS.map((award) => (
-              <li key={award.title.en}>
-                <strong>{award.title[locale]}</strong>
-                <span>{award.detail[locale]}</span>
-                <span className="meta">{formatPartialDate(award.date, locale)}</span>
-              </li>
-            ))}
-          </ul>
+          <More label={copy.otherAwards.replace("{n}", String(AWARDS.length - AWARDS_FIRST))} less={copy.less}>
+            <ul className="awards">
+              {AWARDS.map((award, i) => (
+                <li key={award.title.en} className={i >= AWARDS_FIRST ? "more__rest" : undefined}>
+                  <strong>{award.title[locale]}</strong>
+                  <span>{award.detail[locale]}</span>
+                  <span className="meta">{formatPartialDate(award.date, locale)}</span>
+                </li>
+              ))}
+            </ul>
+          </More>
         </div>
       </div>
     </section>
